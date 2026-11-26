@@ -18,6 +18,58 @@ pp/build_explorer_C15p.sh   the explorer, COMPLETE (see the second trap)
 Constants: **Ebeam 198 MeV** (confirmed; the elastic ridge independently gives 199.8–200.4),
 B = −2.85 T, geometry `ATTPC_H300torr_RT`, par `ATTPC.a2091_C15.par`, gas density 3.308e-5.
 
+## ★★ THE WORKING POINT (fixed 2026-11-26) — do not change without re-measuring Ex
+
+| stage | setting | driver |
+|---|---|---|
+| PSA | `AtPSAMultiFit`, MinSeparation 4, dE/dx from the **integrated** pulse | `rereco_hdbcl_C15p.sh` |
+| cleaning | `AtDirDeDxCleaner` **before** the PRA | (`doClean=true` in `C15d/unpackReco_C15d.C`) |
+| track finding | **HDBSCAN** (mover: mcs 20, ms 8, eps 10, join 15, overlap .25, gap 40, ang 35) | |
+| gain / plane | per-run gain on this reco, `gainmatch_hdbcl_C15p.csv`, `pid/points_hdbcl_C15p.root` | `postreco_mfi_C15p.sh` (C15P_* overrides) |
+| gate | `pid/proton_mfi_C15p.json` | |
+| fit | GENFIT + CATIMA (eloss + MSC + straggling), backward-seed fix, back-extrapolation | `fit_batch.sh` |
+| Ex | Ebeam 198, IC 979.5–1278.8 single pulse, vz 0–1000, **run 151 dropped** | `pp/ex_pp_C15p.C` |
+
+The whole chain is `chain_hdbcl_C15p.sh` (reco -> post-reco -> fits -> kinematics + Ex), writing
+`~/Data/a2091_C15p_{reco,fit}_hdbcl` and `pp/plots_hdbcl/`. Raw data are read in place from
+`~/Data/a2091` and never deleted.
+
+**Result:** elastic FWHM **0.449 MeV** (all θ), 0.37–0.39 MeV at θ_lab 65–80°; 147k tracks after cuts.
+
+### Why HDBSCAN and not TriplClust
+
+The 2026-11-23 "mfi" re-reco used MultiFit + **TriplClust**, because TriplClust gives more tracks.
+It gave an elastic FWHM of 0.61 MeV — about 2x wider than the July 2026 analysis. Measured on
+run_0175, same events, same fitter:
+
+* the **hits are identical** in both recos (502 vs 501 per event, same-pad dz 0.13 ± 0.43 mm);
+* TriplClust **splits and truncates protons** (428 hits -> 168 + 159; 796 -> 44 + 140) and sends
+  ~210–290 hits per event to noise. The fitter then fits fragments;
+* cleaner + HDBSCAN reproduces July's stored tracks hit for hit, and takes the elastic from
+  0.72 -> 0.54 MeV (70–72.5°: 0.91 -> 0.39).
+
+**Fewer tracks is expected and correct**: TriplClust over-segments, so its extra tracks are pieces
+of the same protons (243k -> 147k). Do not judge a track finder by its count — judge it on Ex.
+
+Ruled out as causes of the resolution loss: floating τ in the PSA, MultiFit MinSeparation 4 vs 8,
+the cleaner alone (with TriplClust), the backward-seed fix, and the fitter code (today's code with
+July's settings reproduces July's numbers exactly).
+
+### Why CATIMA stays on although Bethe–Bloch looks sharper
+
+On July's reco, CATIMA energy loss widens only the most backward slices (77.5–85°: ~0.26–0.30 ->
+0.41 MeV) but moves the elastic centroid from +0.35 to ~+0.13 MeV, i.e. it fixes the energy scale.
+CATIMA MSC and straggling cost nothing. The full-range vs spliced CATIMA eloss
+(`catimaELossFull`) makes no difference: the two stopping models simply disagree for 1–3 MeV
+protons in H2. The agreed fitter is CATIMA with all effects.
+
+### Things that look like problems and are not
+
+* the **gap in the elastic line at θ_lab ≈ 60–65°** is the cross section (a minimum), not the
+  gate or the track finder;
+* the **second elastic line ~8° forward** (E_eq ≈ 150 MeV) is the 1372-ADC IC contaminant entering
+  through TPC pile-up; see Known gaps.
+
 ## ★ Trap 1 — the IC join, and why it came back
 
 `pid/gate_events_C15p.C` writes a reco holding only the gated events, **renumbered from zero**. A
@@ -75,8 +127,10 @@ protons are abundant enough that their locus sweeps most of the plane.
 * **run_0180** reconstructs 1 event from a 26 GB raw file, and failed identically in the previous
   analysis. Its `/frib` side is fine (51,790 events), so the failure is purely on `/get`. Cause
   unknown; ~36,000 events.
-* **run_0151** the FRIB DAQ stopped early (evtid 0..38,593 against 39,993 reco). `evtid` recovers
-  96.5 % of it; the trailing ~1,400 events honestly carry `ic = -1`.
+* **run_0151** is **dropped**. Its raw file has /get 0..39,993 and /frib 0..38,594, but the
+  physics shows GET event N = FRIB event N − 1399 throughout the run: the FRIB stream lost its
+  FIRST 1,399 events, so the evtid join gives every track the wrong IC value. It could be
+  recovered with the −1399 offset; for now `ex_pp_C15p.C` drops it (`dropRuns="151"`).
 * The **Ebeam(vz) knob** in the explorer defaults to 11.0 MeV/m, which is the a1975 16C(d,p)-in-D2
   value. It has **not** been measured for 15C+p in H2 at 300 torr — `a1975/D2_UKF/exvz_dp.C` is the
   macro that measures it.

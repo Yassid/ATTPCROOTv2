@@ -1,0 +1,48 @@
+# C15p dE/dx gain-match factors, measured from this analysis's own PID plane
+# anchor      : most-probable dEdx for valid tracks with brho in [0.3,0.6] T*m
+# reference   : 384.158 (statistics-weighted pooled peak)
+# estimator   : interquartile truncated mean
+# run range   : 138-182
+# min tracks  : 200 per run; thinner runs are interpolated in run number
+# apply       : dEdx *= factor, sqrt_dEdx *= sqrt(factor)
+run,factor,source,peak,ntracks
+138,0.927534,measured,414.171,5446
+139,0.932863,measured,411.806,5324
+140,0.963532,measured,398.698,2531
+141,0.963004,measured,398.917,5739
+142,0.96244,measured,399.15,6237
+143,0.964628,measured,398.245,2108
+144,0.97131,interp,-1,53
+145,0.977993,measured,392.803,6388
+146,0.975599,measured,393.766,6519
+147,0.980238,measured,391.903,6046
+148,1.09027,measured,352.35,584
+149,0.992592,measured,387.025,8058
+150,1.02542,measured,374.636,1873
+151,1.00158,measured,383.551,3418
+152,1.01747,measured,377.561,5638
+153,1.04304,measured,368.307,3934
+157,1.022,measured,375.89,5222
+158,1.02391,measured,375.189,4534
+159,1.02411,measured,375.116,3634
+160,1.02166,measured,376.013,2951
+161,1.03612,measured,370.767,2468
+162,1.02529,measured,374.681,1710
+163,1.02089,measured,376.299,3688
+164,1.03589,measured,370.849,1952
+165,1.03813,measured,370.047,1840
+166,1.01449,measured,378.67,1771
+167,1.01974,measured,376.722,1721
+169,1.00611,interp,-1,131
+170,0.9993,measured,384.427,2499
+171,1.02559,measured,374.574,5241
+172,1.02863,measured,373.467,3511
+173,1.01827,measured,377.267,4476
+174,1.02587,measured,374.472,4209
+175,1.03402,measured,371.519,6050
+176,1.02629,measured,374.317,3031
+177,1.01301,measured,379.223,2534
+178,1.01362,measured,378.997,1179
+179,1.01093,interp,-1,57
+181,1.00555,measured,382.037,229
+182,1.0406,measured,369.169,1839

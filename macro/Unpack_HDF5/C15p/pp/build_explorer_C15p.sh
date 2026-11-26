@@ -14,7 +14,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
 SP="${1:-d}"
 OUT="${2:-/home/yassid/C15p_hdb_p${SP}_explorer.html}"
-CACHE="pp/plots_hdb/pp_kin_C15p_${SP}.root"
+CACHE="${CACHE:-pp/plots_hdb/pp_kin_C15p_${SP}.root}"   # e.g. CACHE=pp/plots_mfi/pp_kin_C15p.root
 set +u; source "$REPO/build/config.sh" >/dev/null 2>&1; set -u
 export ROOT_INCLUDE_PATH="$REPO/build/include:/home/yassid/fair_install/FairRootInstall/include"
 cd "$HERE"

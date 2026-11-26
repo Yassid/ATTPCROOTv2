@@ -58,6 +58,9 @@ RECO_DIR="${C15P_RECO:-/home/yassid/a2091_C15_reco}"
 FIT_DIR="${C15P_FIT:-/home/yassid/C15p_fit}"
 LOG_DIR="${C15P_LOGS:-/home/yassid/C15p_logs}"
 MIN_FREE_GB="${MIN_FREE_GB:-40}"
+# Gain table the gate is tested against. MUST be the table of the plane the gate was drawn on:
+# gainmatch_mfi_C15p.csv for the integral (mfi) reco. The macro default is the old peak-plane one.
+GAINTABLE="${C15P_GAIN:-gainmatch_C15p.csv}"
 BFIELD="${BFIELD:--2.85}"
 
 set +u
@@ -101,7 +104,7 @@ do_fit() {
       local gated="$gdir/${run}_reco.root"
       if [[ ! -s "$gated" ]]; then
          mkdir -p "$gdir"
-         root -b -q "$HERE/pid/gate_events_C15p.C(\"$run\",\"$GATE\",\"$RECO_DIR/\",\"$gdir/\")" \
+         root -b -q "$HERE/pid/gate_events_C15p.C(\"$run\",\"$GATE\",\"$RECO_DIR/\",\"$gdir/\",\"/home/yassid/Data/a2091_C15p_ic_evtid/\",931,1413,\"$GAINTABLE\")" \
             >"$LOG_DIR/${run}_gate_${SPECIES}.log" 2>&1 || true
       fi
       if [[ ! -s "$gated" ]]; then

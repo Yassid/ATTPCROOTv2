@@ -66,7 +66,15 @@ void unpackReco_C15d(TString fileName = "run_0017", Long64_t nEvents = 1000, Boo
                      /// rescaled amplitude. Gives ~30-70 % more band separation for GATING; the
                      /// scale is non-linear at high ionisation, so keep a peak-based plane for
                      /// anything that uses dE/dx as a number.
-                     Bool_t pidUseIntegral = kFALSE)
+                     Bool_t pidUseIntegral = kFALSE,
+                     /// ★ APPENDED 2026-11-25 (C15p). Run AtDirDeDxCleaner between the PSA and the PRA.
+                     /// The July C15p reco was cleaner + HDBSCAN(mover); on the SAME hits TriplClust
+                     /// splits or truncates long protons (428 -> 168+159 hits) and the (p,p) elastic
+                     /// came out ~2x wider. HDBSCAN WITHOUT the cleaner is also bad (it swallows the
+                     /// beam). OFF reproduces every earlier production.
+                     Bool_t doClean = kFALSE,
+                     /// MultiFit minimum seed separation [TB]; 0 keeps the class default (8). July C15p used 4.
+                     Int_t psaMinSep = 0)
 {
    gSystem->Load("libAtReconstruction.so");
 
@@ -131,7 +139,17 @@ void unpackReco_C15d(TString fileName = "run_0017", Long64_t nEvents = 1000, Boo
    fAtMapPtr->GeneratePadPlane();
 
    // --- Unpack ---
-   auto unpacker = std::make_unique<AtHDFUnpacker>(fAtMapPtr);
+   // a2091 mixes two HDF5 layouts. All 15C+d runs are the legacy remerged one, but 11 of the 15C+p
+   // runs (0148 0149 0164 0167 0170 0171 0174 0176 0177 0178 0182) are the raw libattpc_merger
+   // layout, on which AtHDFUnpacker silently returns 0 events. Pick the reader automatically so
+   // this macro can also reconstruct 15C+p (pass the H2 par and geometry).
+   std::unique_ptr<AtHDFUnpacker> unpacker;
+   if (AtMergerHDFUnpacker::IsMergerFile(inputFile.Data())) {
+      std::cout << "Format: RAW libattpc_merger (/events/get_traces) -> AtMergerHDFUnpacker" << std::endl;
+      unpacker = std::make_unique<AtMergerHDFUnpacker>(fAtMapPtr);
+   } else {
+      unpacker = std::make_unique<AtHDFUnpacker>(fAtMapPtr);
+   }
    unpacker->SetInputFileName(inputFile.Data());
    unpacker->SetNumberTimestamps(2);
    unpacker->SetBaseLineSubtraction(true);
@@ -150,6 +168,8 @@ void unpackReco_C15d(TString fileName = "run_0017", Long64_t nEvents = 1000, Boo
    if (psaType == "multifit") {
       auto p = new AtPSAMultiFit();
       p->SetThreshold(psaThreshold);
+      if (psaMinSep > 0)
+         p->SetMinSeparation(psaMinSep);
       /// ★ floatTau makes AtHit::GetTraceIntegral() a REAL measurement. With the peaking time
       /// fixed (the default) MultiFit sets Q = A*fRespIntegral*tau and amp = A*fRespPeakVal, so
       /// the "trace integral" is EXACTLY a constant multiple of the amplitude -- measured on
@@ -198,8 +218,17 @@ void unpackReco_C15d(TString fileName = "run_0017", Long64_t nEvents = 1000, Boo
       praAlgo = std::move(p);
       std::cout << "  PRA : AtTrackFinderTC (triplclust)\n";
    }
+   // Built unconditionally and only ADDED when doClean: creating it inside an if-block trips
+   // cling's header autoloading ("AtDigiPar is an incomplete type" further down).
+   auto cleaner = std::make_unique<AtTools::DataCleaning::AtDirDeDxCleaner>();
+   auto cleanTask = new AtDataCleaningTask(std::move(cleaner));
+   cleanTask->SetInputBranch(doSC ? "AtEventCorrected" : "AtEventH");
+   cleanTask->SetOutputBranch("AtEventClean");
+   cleanTask->SetPersistence(false);
    AtPRAtask *praTask = new AtPRAtask(std::move(praAlgo));
-   praTask->SetInputBranch(doSC ? "AtEventCorrected" : "AtEventH");
+   praTask->SetInputBranch(doClean ? "AtEventClean" : (doSC ? "AtEventCorrected" : "AtEventH"));
+   if (doClean)
+      std::cout << "  CLEAN: AtDirDeDxCleaner before the PRA\n";
    praTask->SetOutputBranch("AtPatternEvent");
    praTask->SetPersistence(true);
 
@@ -229,6 +258,8 @@ void unpackReco_C15d(TString fileName = "run_0017", Long64_t nEvents = 1000, Boo
    run->AddTask(psaTask);
    if (doSC)
       run->AddTask(SCTask);
+   if (doClean)
+      run->AddTask(cleanTask);
    run->AddTask(praTask);
 
    // --- PID: AtPatternEvent -> AtPIDEvent, then per-run gain matching of its dE/dx ---

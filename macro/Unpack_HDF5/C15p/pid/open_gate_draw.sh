@@ -39,8 +39,8 @@ IC_HI=1278.8
 # over six fit windows (locus estimator 202), so the locus overlay and [Locus check] are drawn on
 # a calibrated energy rather than the 195/157/170 guesses that preceded it.
 EBEAM="${EBEAM:-198}"
-XMAX=45.0
-YMAX=1.6
+XMAX="${XMAX:-45.0}"   # the integral (mfi) plane needs ~100
+YMAX="${YMAX:-1.6}"
 # The plane to draw on. Defaults to the MultiFit+HDBSCAN rebuild of 2026-09-22; set POINTS to
 # pid/points_C15p.root to go back to the old PSAMax+TriplClust plane.
 POINTS="${POINTS:-pid/points_hdb_C15p.root}"
