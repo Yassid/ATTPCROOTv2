@@ -28,6 +28,7 @@ B = −2.85 T, geometry `ATTPC_H300torr_RT`, par `ATTPC.a2091_C15.par`, gas dens
 | gain / plane | per-run gain on this reco, `gainmatch_hdbcl_C15p.csv`, `pid/points_hdbcl_C15p.root` | `postreco_mfi_C15p.sh` (C15P_* overrides) |
 | gate | `pid/proton_mfi_C15p.json` | |
 | fit | GENFIT + CATIMA (eloss + MSC + straggling), backward-seed fix, back-extrapolation | `fit_batch.sh` |
+| pile-up veto | drop events with an IC pulse **outside** tb [800,1500] peaking ≥ 1300 | `pp/pileup_veto_C15p.C` |
 | Ex | Ebeam 198, IC 979.5–1278.8 single pulse, vz 0–1000, **run 151 dropped** | `pp/ex_pp_C15p.C` |
 
 The whole chain is `chain_hdbcl_C15p.sh` (reco -> post-reco -> fits -> kinematics + Ex), writing
@@ -67,8 +68,37 @@ protons in H2. The agreed fitter is CATIMA with all effects.
 
 * the **gap in the elastic line at θ_lab ≈ 60–65°** is the cross section (a minimum), not the
   gate or the track finder;
-* the **second elastic line ~8° forward** (E_eq ≈ 150 MeV) is the 1372-ADC IC contaminant entering
-  through TPC pile-up; see Known gaps.
+* the **second elastic line ~8° forward** (E_eq ≈ 150 MeV) is real contamination, and is mostly
+  removed by the pile-up veto — see below.
+
+### The contaminant line and the pile-up veto
+
+A second elastic line sits ~8° forward of the 15C one (beam energy for Ex = 0 ≈ 150 MeV instead
+of 198). In Ex(198) it is a diagonal from Ex 4.6 at 25° to 1.4 at 60°. It is the elastic of the
+**1372-ADC contaminant**, and it is **not** an IC-tagging problem: in every run except 151, tracks
+in the contaminant's IC window are 13–100x richer in this line than tracks in the 15C window.
+
+It enters by **pile-up**. A 15C triggers with a single IC pulse in the counted window
+tb [800,1500]; a contaminant ion arrives **later** (tb 1500–2048 of the 2048-bucket IC trace) and
+is the one that reacts in the TPC. The later it arrives, the more negative its vz (tb 1570 -> +50,
+tb 1890 -> −130). Its pulse is in the trace but outside the counted range, so `npulse == 1` cannot
+see it — and the explorer's multiplicity knob does nothing anyway, because the event gate already
+demands `npulse == 1`, so the cache never holds `npulse > 1`.
+
+Fix: `pid/icsum_C15p.C` now stores `npfull` (pulses over the whole trace), `oowmax`/`oowtb` (the
+largest pulse outside the window). `pp/pileup_veto_C15p.C` joins them on (run, evtid) and sets
+`puveto = 1` when `oowmax >= 1300`; `ex_pp_C15p.C` drops those by default (`puVeto=true`).
+Measured on the full hdbcl sample (KE 8–30, θ > 20°, vz 0–1000):
+
+| | contaminant peak above continuum | 15C elastic (E_eq 185–215) |
+|---|---|---|
+| no veto | 788 ± 56 | 21,319 |
+| veto | **247 ± 42** (−69 %) | 19,668 (−7.7 %, accidental, Ex-independent) |
+
+The elastic FWHM is unchanged (0.447 MeV). The remaining ~30 % shows no signature in the IC
+trace (no early pulse, no baseline shift); it must arrive outside the 2048-bucket window.
+The IC summaries with these columns are in `~/Data/a2091_C15p_ic_full`
+(`C15P_RAW=/home/yassid/Data/a2091/ C15P_IC=... ./ic_batch_C15p.sh 14 runs_pp_hdb.txt`).
 
 ## ★ Trap 1 — the IC join, and why it came back
 

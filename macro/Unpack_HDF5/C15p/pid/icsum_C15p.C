@@ -22,6 +22,23 @@ static int CountPulsesIC(const std::vector<Double_t> &adc, double thr, int tbLo,
    return n;
 }
 
+/// Pulses OUTSIDE [tbLo,tbHi): the largest peak amplitude and its time bucket. The pile-up counter
+/// above only looks inside [800,1500] of the 2048-bucket trace, so a second ion arriving after
+/// bucket 1500 is invisible to it. In a2091 that is how the 1372-ADC contaminant gets into the 15C
+/// window: its late pulse (peak ~1400) is in the trace, outside the counted range (2026-11-26).
+static void OutOfWindowIC(const std::vector<Double_t> &adc, double thr, int tbLo, int tbHi, float &mx, int &tb)
+{
+   mx = 0; tb = -1;
+   int b = 0, N = (int)adc.size();
+   while (b < N) {
+      if ((b < tbLo || b >= tbHi) && adc[b] > thr) {
+         double pk = 0; int b0 = b;
+         while (b < N && adc[b] > thr * 0.5) { pk = std::max(pk, adc[b]); ++b; }
+         if (pk > mx) { mx = (float)pk; tb = b0; }
+      } else ++b;
+   }
+}
+
 void icsum_C15p(TString run, TString inDir = "/home/yassid/a2091_C15_ic/tmp/",
                TString outDir = "/home/yassid/a2091_C15_ic/", Int_t icTbLo = 1050, Int_t icTbHi = 1250,
                double peakThr = 200, Int_t pkTbLo = 800, Int_t pkTbHi = 1500)
@@ -38,8 +55,8 @@ void icsum_C15p(TString run, TString inDir = "/home/yassid/a2091_C15_ic/tmp/",
 
    gSystem->mkdir(outDir.Data(), kTRUE);
    TFile *fo = new TFile((outDir + run + "_ic.root").Data(), "RECREATE");
-   Int_t entry, npulse, ictb, evtid;
-   Float_t icmax;
+   Int_t entry, npulse, ictb, evtid, npfull, oowtb;
+   Float_t icmax, oowmax;
    TTree *ot = new TTree("ic", "IC summary");
    // ★ TWO INDICES, AND THEY ARE NOT THE SAME THING.
    //   entry  = position in the FRIB tree
@@ -54,12 +71,15 @@ void icsum_C15p(TString run, TString inDir = "/home/yassid/a2091_C15_ic/tmp/",
    ot->Branch("icmax", &icmax, "icmax/F");
    ot->Branch("npulse", &npulse, "npulse/I");
    ot->Branch("ictb", &ictb, "ictb/I");   // time bucket of the maximum
+   ot->Branch("npfull", &npfull, "npfull/I");   // pulse count over the WHOLE trace
+   ot->Branch("oowmax", &oowmax, "oowmax/F");   // largest pulse outside [pkTbLo,pkTbHi] (0 = none)
+   ot->Branch("oowtb", &oowtb, "oowtb/I");      // its time bucket
 
    Long64_t N = t->GetEntries(), nfill = 0;
    TH1F *h = new TH1F("hic", (run + ": IC max;IC max [ADC];events").Data(), 400, 0, 4000);
    for (Long64_t i = 0; i < N; i++) {
       t->GetEntry(i);
-      entry = (Int_t)i; icmax = -1; npulse = 0; ictb = -1; evtid = -1;
+      entry = (Int_t)i; icmax = -1; npulse = 0; ictb = -1; evtid = -1; npfull = 0; oowmax = 0; oowtb = -1;
       if (ra && ra->GetEntries() > 0) {
          auto *r = (AtRawEvent *)ra->At(0);
          if (r) evtid = (Int_t)r->GetEventID();
@@ -79,6 +99,8 @@ void icsum_C15p(TString run, TString inDir = "/home/yassid/a2091_C15_ic/tmp/",
             icmax = (Float_t)mx;
             ictb = mxTb;
             npulse = CountPulsesIC(adc, peakThr, pkTbLo, pkTbHi);
+            npfull = CountPulsesIC(adc, peakThr, 0, (int)adc.size());
+            OutOfWindowIC(adc, peakThr, pkTbLo, pkTbHi, oowmax, oowtb);
             h->Fill(icmax);
             nfill++;
          }

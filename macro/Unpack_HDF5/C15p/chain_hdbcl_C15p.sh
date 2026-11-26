@@ -31,5 +31,8 @@ say "stage 4: kinematics + Ex"
 set +u; source ../../../build/config.sh >/dev/null 2>&1; set -u
 mkdir -p pp/plots_hdbcl
 root -b -q "pp/kin_pp_C15p.C(\"$FIT/\",\"\",\"pp/plots_hdbcl/\",5,60,\"pid/points_hdbcl_C15p.root\",\"p\")" 2>&1 | grep -vE '^Warning|^Processing|libGL' | tail -15
-root -b -q -l -e '.L pp/ex_pp_C15p.C' -e 'ex_pp("pp/plots_hdbcl/pp_kin_C15p.root","pp/plots_hdbcl/ex_pp_C15p.png")' 2>&1 | grep -vE '^Warning|^Processing|libGL'
+# pile-up veto: needs IC summaries WITH oowmax (icsum_C15p.C >= 2026-11-26), built by
+#   C15P_RAW=/home/yassid/Data/a2091/ C15P_IC=/home/yassid/Data/a2091_C15p_ic_full ./ic_batch_C15p.sh 14 runs_pp_hdb.txt
+root -b -q "pp/pileup_veto_C15p.C(\"pp/plots_hdbcl/pp_kin_C15p.root\",\"/home/yassid/Data/a2091_C15p_ic_full/\",\"pp/plots_hdbcl/pp_kin_C15p_pu.root\")" 2>&1 | grep -E 'pile-up|wrote|run '
+root -b -q -l -e '.L pp/ex_pp_C15p.C' -e 'ex_pp("pp/plots_hdbcl/pp_kin_C15p_pu.root","pp/plots_hdbcl/ex_pp_C15p.png")' 2>&1 | grep -vE '^Warning|^Processing|libGL'
 say "ALL DONE"

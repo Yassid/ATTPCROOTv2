@@ -21,7 +21,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
 NPAR="${1:-4}"
 RUNLIST="${2:-$HERE/runs_pp_hdb.txt}"
-RAW="/media/yassid/Seagate Hub/ATTPC/Data/a2091/"
+RAW="${C15P_RAW:-/media/yassid/Seagate Hub/ATTPC/Data/a2091/}"   # local copies: C15P_RAW=/home/yassid/Data/a2091/
 TMP="${C15P_IC_TMP:-/home/yassid/Data/a2091_C15p_ic_tmp}"
 OUT="${C15P_IC:-/home/yassid/Data/a2091_C15p_ic_evtid}"
 LOG="${C15P_LOGS:-/home/yassid/C15p_hdb_logs}/ic"
