@@ -10,6 +10,8 @@
 #                               # (g.s. = run 1, 3.368 = run 2, through the data chain), all GENFIT, 600 torr
 #   ./open_explorer.sh ptlev    # 12Be(p,t), ALL 75 RUNS, GENFIT: TC + HDBSCAN + SIMULATION, opened on the
 #                               # slow branch (KE 10-30, theta 25-42) where the 10Be levels separate
+#   ./open_explorer.sh ptint    # 12Be(p,t), ALL 75 RUNS, GENFIT: TRACE-INTEGRAL triton gate (2026-12-20) + the
+#                               # amplitude-gate data + SIMULATION, opened on the adopted fit cuts (theta_lab > 10)
 #   NOOPEN=1 ./open_explorer.sh ...   # regenerate + stage only (then reload the tab)
 #
 # Each page carries BOTH fitters (UKF + GENFIT) and switches between them in-page.
@@ -39,7 +41,9 @@ case "$CHAN" in
       CACHE=pt800; REF="0:g.s. 0+,3.368:2+_1,5.958:2+_2,6.179:0+_2,6.812:Sn,7.371:3-" ;;
   ptlev) OUT="$HOME/a1954_Be12_pt_levels_explorer.html"; TAG="12Be(p,t)10Be 75 runs, slow branch"; MEJ=3.016049; MRES=10.013534
       CACHE=pt800; REF="0:g.s. 0+,3.368:2+_1,5.958:2+_2,6.179:0+_2,7.371:3-" ;;
-  *)  echo "usage: $0 [pp|pd|pt|ptsim|ptlev]"; exit 1 ;;
+  ptint) OUT="$HOME/a1954_Be12_pt_integral_explorer.html"; TAG="12Be(p,t)10Be 75 runs, integral gate"; MEJ=3.016049; MRES=10.013534
+      CACHE=pt800; REF="0:g.s. 0+,3.368:2+_1,5.958:2+_2,6.179:0+_2,7.371:3-,7.542:2+,9.56:2+" ;;
+  *)  echo "usage: $0 [pp|pd|pt|ptsim|ptlev|ptint]"; exit 1 ;;
 esac
 GAS="${GAS:-600}"
 if [[ "$GAS" == 600 ]]; then CACHE="${CACHE%800}600"; OUT="${OUT%.html}_600torr.html"; TAG="$TAG 600 torr"; fi
@@ -51,6 +55,9 @@ set -u
 if [[ "$CHAN" == ptsim ]]; then
   # three GENFIT sets; the sim cache is built from ~/a1954_Be12_pt_sim/ana (2026-12-19), run 1 = g.s., 2 = 3.368
   root -b -l -q "$HERE/make_explorer_html.C(\"$HERE/plots/proton_kin_pt600hdb12_genfit.root\",\"$OUT\",\"$TAG\",155,12.026921,1.007825,$MEJ,$MRES,12,\"$REF\",\"$HERE/plots/proton_kin_pt600tc_genfit.root\",\"$HERE/plots/proton_kin_pt600sim_genfit.root\",\"data_hdbscan_12runs,data_tc_12runs,sim_gs1_3368run2\")"
+elif [[ "$CHAN" == ptint ]]; then
+  # the integral cache is written in the OLD z frame (vz - (zpad_run - 1000)), so vz>=0 and pivot 500 mean what they did
+  root -b -l -q "$HERE/make_explorer_html.C(\"$HERE/plots/proton_kin_ptint_genfit.root\",\"$OUT\",\"$TAG\",155,12.026921,1.007825,$MEJ,$MRES,12,\"$REF\",\"$HERE/plots/proton_kin_pt600_genfit.root\",\"$HERE/plots/proton_kin_pt600sim_genfit.root\",\"data_integral_gate,data_amplitude_gate,sim_gs1_3368run2\")"
 elif [[ "$CHAN" == ptlev ]]; then
   root -b -l -q "$HERE/make_explorer_html.C(\"$HERE/plots/proton_kin_pt600_genfit.root\",\"$OUT\",\"$TAG\",155,12.026921,1.007825,$MEJ,$MRES,12,\"$REF\",\"$HERE/plots/proton_kin_pt600tc75_genfit.root\",\"$HERE/plots/proton_kin_pt600sim_genfit.root\",\"data_hdbscan_75runs,data_tc_75runs,sim_gs1_3368run2\")"
 else
@@ -82,11 +89,12 @@ else
   echo "WARNING: $EBVZ not found -- page written WITHOUT the Ebeam(vz) control" >&2
 fi
 
-if [[ "$CHAN" == ptlev ]]; then
-  python3 - "$OUT" <<'PY'
+if [[ "$CHAN" == ptlev || "$CHAN" == ptint ]]; then
+  THLO=24.5; [[ "$CHAN" == ptint ]] && THLO=10   # theta_lab > 10 adopted for the global fit (Yassid 2026-12-20)
+  python3 - "$OUT" "$THLO" <<'PY'
 import re,sys
 p=sys.argv[1]; s=open(p).read()
-for k,v in dict(thLo=24.5,thHi=42,vzLo=0,kcDenom=-8700,ebzSlope=9.1,ebzPivot=500,keLo=10,keHi=30,exBins=160,fitLo=-1.25,fitHi=0.25,exLo=-4,exHi=12,thBins=300,thMin=15,thMax=45,
+for k,v in dict(thLo=float(sys.argv[2]),thHi=42,vzLo=0,kcDenom=-8700,ebzSlope=9.1,ebzPivot=500,keLo=10,keHi=30,exBins=160,fitLo=-1.25,fitHi=0.25,exLo=-4,exHi=12,thBins=300,thMin=15,thMax=45,
                 keBins=200,keMin=0,keMax=40,cmBins=180,etExBins=160,vzBins=120,vzExBins=160,slBins=160).items():
     s,n=re.subn(r'(id="%s"[^>]*? value=")[^"]*'%k, r'\g<1>%s'%v, s); assert n==1,(k,n)
 r='$("keHi").value = 1000; $("thHi").value = 180;'; assert s.count(r)==1

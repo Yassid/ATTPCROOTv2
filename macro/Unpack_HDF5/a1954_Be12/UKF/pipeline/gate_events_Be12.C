@@ -35,13 +35,18 @@ void gate_events_Be12(TString run, TString inDir = "/home/yassid/a1954_Be12_reco
                       double thMin = 90.0, double peakThr = 200, Int_t pkTbLo = 800, Int_t pkTbHi = 1500,
                       // MUST MATCH the plane the gate was drawn on (pid/dump_pid_Be12.C). A gate
                       // drawn at mp15 and applied at mp30 is a different cut, and it fails silently.
-                      Int_t minPoints = 30, double zTieTol = 0.0)
+                      Int_t minPoints = 30, double zTieTol = 0.0,
+                      // true only for a gate drawn on an INTEGRAL plane, and only on a float-tau reco
+                      // (a1954_Be12_reco_int): with fixed tau the integral is 2.96 x amplitude.
+                      bool useTraceIntegral = false)
 {
    gSystem->Load("libAtTools.so"); gSystem->Load("libAtReconstruction.so");
    TString ff = inDir + run + "_FRIB.root", rf = inDir + run + "_slim.root";
    if (gSystem->AccessPathName(ff) || gSystem->AccessPathName(rf)) { printf("SKIP %s (missing)\n", run.Data()); return; }
    gSystem->mkdir(outDir.Data(), kTRUE);
    AtTools::AtSpyralPID spy; spy.SetBField(bField);
+   spy.SetUseTraceIntegral(useTraceIntegral);
+   printf("AtSpyralPID charge: %s\n", useTraceIntegral ? "TRACE INTEGRAL" : "peak amplitude");
    if (minPoints > 0) spy.SetMinPoints(minPoints);
    if (zTieTol > 0) spy.SetZTieTolerance(zTieTol);
    printf("AtSpyralPID: minPoints = %d, zTieTol = %g mm\n", minPoints, zTieTol);
@@ -67,6 +72,8 @@ void gate_events_Be12(TString run, TString inDir = "/home/yassid/a1954_Be12_reco
 
    TFile *fin = TFile::Open(rf);
    TTree *t = (TTree *)fin->Get("cbmsim");
+   // same content as a slim file when rf is a full reco: the fitters need only these two branches
+   t->SetBranchStatus("*", 0); t->SetBranchStatus("AtPatternEvent*", 1); t->SetBranchStatus("EventHeader*", 1);
    TClonesArray *pe = nullptr; t->SetBranchAddress("AtPatternEvent", &pe);
    TString of = outDir + run + "_reco.root";
    TFile *fout = new TFile(of, "RECREATE", "", 1);

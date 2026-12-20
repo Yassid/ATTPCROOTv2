@@ -16,7 +16,10 @@
 ///
 ///   root -b -q 'gate_sim_Be12pt.C("pt_gs_hdb_reco.root","./gated/","pt_gs_hdb","pid")'
 void gate_sim_Be12pt(TString inFile, TString outDir, TString outName, TString mode = "pid",
-                     TString gateFile = "", Int_t minPoints = 30, Double_t purity = 0.6, Int_t minLabelled = 4)
+                     TString gateFile = "", Int_t minPoints = 30, Double_t purity = 0.6, Int_t minLabelled = 4,
+                     // trace-integral plane: charge as in the data gate, and sqrt(dE/dx) multiplied by xScale before the
+                     // polygon test (simulated integral -> data units; the ntuple keeps the unscaled value)
+                     Bool_t useTraceIntegral = kFALSE, Double_t xScale = 1.0)
 {
    gSystem->Load("libAtTools.so");
    gSystem->Load("libAtReconstruction.so");
@@ -36,6 +39,8 @@ void gate_sim_Be12pt(TString inFile, TString outDir, TString outName, TString mo
 
    AtTools::AtSpyralPID spy;
    spy.SetBField(2.85);
+   spy.SetUseTraceIntegral(useTraceIntegral);
+   printf("charge: %s, x scale %.4f\n", useTraceIntegral ? "TRACE INTEGRAL" : "peak amplitude", xScale);
    if (minPoints > 0) spy.SetMinPoints(minPoints);
    printf("gate_sim_Be12pt: mode %s, gate %s, minPoints %d\n", mode.Data(), gateFile.Data(), minPoints);
 
@@ -74,7 +79,7 @@ void gate_sim_Be12pt(TString inFile, TString outDir, TString outName, TString mo
          const double fT = nLab > 0 ? double(nT) / nLab : -1;
          const bool isT = nLab >= minLabelled && fT >= purity;
          auto r = spy.Estimate(tr);
-         const bool inG = r.valid && cut->IsInside(r.sqrtdEdx, r.brho);
+         const bool inG = r.valid && cut->IsInside(xScale * r.sqrtdEdx, r.brho);
          if (isT) ++nTritonTruth;
          if (isT && inG) ++nTritonInGate;
          trk->Fill(r.sqrtdEdx, r.brho, r.polar * TMath::RadToDeg(), r.valid, inG, fT, nLab, i, tr.GetHitArray().size());

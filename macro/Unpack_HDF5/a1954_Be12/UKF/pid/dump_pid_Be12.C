@@ -17,7 +17,9 @@ void dump_pid_Be12(TString runsCSV, TString recoDir, TString outCsv, TString fri
                    Int_t minPoints = 30,
                    // 0 = exact-equality z-tie collapse (historical), which can make the spline
                    // singular; see the AtSpyralPID z-tie note.
-                   double zTieTol = 0.0)
+                   double zTieTol = 0.0,
+                   // true: append ntrk (tracks the finder made in the event) and npid (those with a valid PID)
+                   bool multiplicity = false)
 {
    gSystem->Load("libAtTools.so");
    gSystem->Load("libAtReconstruction.so");
@@ -31,7 +33,7 @@ void dump_pid_Be12(TString runsCSV, TString recoDir, TString outCsv, TString fri
    bool hardGate = (useIC && icLo >= 0 && icHi > 0); // additionally skip out-of-gate tracks
 
    std::ofstream csv(outCsv.Data());
-   csv << "sqrtdedx,brho,dedx,polar,arclen,npts,ic\n";
+   csv << "sqrtdedx,brho,dedx,polar,arclen,npts,ic" << (multiplicity ? ",ntrk,npid\n" : "\n");
 
    TObjArray *runs = runsCSV.Tokenize(",");
    long nTrk = 0;
@@ -70,6 +72,11 @@ void dump_pid_Be12(TString runsCSV, TString recoDir, TString outCsv, TString fri
       TFile *fR = TFile::Open(rf);
       TTree *tR = (TTree *)fR->Get("cbmsim");
       TClonesArray *pe = nullptr, *ev = nullptr;
+      if (multiplicity) { // only these two branches are used
+         tR->SetBranchStatus("*", false);
+         tR->SetBranchStatus("AtPatternEvent*", true);
+         tR->SetBranchStatus("AtEventH*", true);
+      }
       tR->SetBranchAddress("AtPatternEvent", &pe);
       tR->SetBranchAddress("AtEventH", &ev);
       for (Long64_t i = 0; i < tR->GetEntries(); ++i) {
@@ -91,14 +98,22 @@ void dump_pid_Be12(TString runsCSV, TString recoDir, TString outCsv, TString fri
          auto *p = (AtPatternEvent *)pe->At(0);
          if (!p)
             continue;
+         std::vector<TString> rows; // held back until the event's valid tracks are counted
          for (auto &trk : p->GetTrackCand()) {
             AtTrack &tr = const_cast<AtTrack &>(trk);
             auto r = spy.Estimate(tr);
             if (!r.valid)
                continue;
-            csv << r.sqrtdEdx << "," << r.brho << "," << r.dEdx << "," << r.polar * TMath::RadToDeg() << ","
-                << r.arclength << "," << r.nPoints << "," << ic << "\n";
+            std::ostringstream row;
+            row << r.sqrtdEdx << "," << r.brho << "," << r.dEdx << "," << r.polar * TMath::RadToDeg() << ","
+                << r.arclength << "," << r.nPoints << "," << ic;
+            rows.push_back(row.str().c_str());
             ++nTrk;
+         }
+         for (auto &row : rows) {
+            csv << row;
+            if (multiplicity) csv << "," << p->GetTrackCand().size() << "," << rows.size();
+            csv << "\n";
          }
       }
       fR->Close();

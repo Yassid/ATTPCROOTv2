@@ -37,7 +37,10 @@ void run_reco_Be12pt(TString mcFile = "./data/attpcsim.root", TString outputFile
                   Int_t hdMcs = 20, Int_t hdMs = 8,
                   Int_t nEvents = 0, Double_t holeR = 30.0, TString joinMethod = "mover",
                   Double_t padSize_mm = -1.0, Double_t activeExtent_mm = 500.0, Bool_t persistRaw = kFALSE,
-                  Bool_t useArcWalk = kFALSE, Int_t arcWalkKNN = 10)
+                  Bool_t useArcWalk = kFALSE, Int_t arcWalkKNN = 10,
+                  // float the peaking time as the TRACE-INTEGRAL data reco does (unpackReco_Be12.C fitChi2 = -1, relErr 0.1):
+                  // 0 keeps the fixed 0.720 us of every earlier sim
+                  Double_t fitChi2 = 0, Double_t relErr = 0.1)
 {
    TString scriptfile = "Lookup20150611.xml";
    TString dir = getenv("VMCWORKDIR");
@@ -98,6 +101,12 @@ void run_reco_Be12pt(TString mcFile = "./data/attpcsim.root", TString outputFile
    p->SetMaxPeaks(4);
    p->SetMinSeparation(4);
    p->SetProminenceOnPrimary(false);
+   if (fitChi2 != 0) {
+      p->SetFloatPeakingTime(true);
+      p->SetFitRelErr(relErr);
+      if (fitChi2 > 0) p->SetFitChi2Cut(fitChi2);
+      std::cout << "PSA   : float-tau, chi2 " << (fitChi2 > 0 ? "gate" : "diag(no gate)") << std::endl;
+   }
    AtPSAtask *psaTask = new AtPSAtask(p);
    psaTask->SetPersistence(kTRUE);
    psaTask->SetOutputBranch("AtEventH");

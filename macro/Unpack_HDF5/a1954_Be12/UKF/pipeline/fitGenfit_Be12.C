@@ -52,7 +52,11 @@ void fitGenfit_Be12(TString fileName = "run_0142", Long64_t nEvents = -1,
                     // state back to the beam axis and recovers it -- but ONLY while matEffects is
                     // on; with material off the transport is geometric and |p| returns unchanged.
                     // Fills GetKinematicsXtr(); GetKinematics() keeps the raw fit either way.
-                    Bool_t backExtrap = kFALSE)
+                    Bool_t backExtrap = kFALSE,
+                    /// Pad-plane position in the digi frame. 1000 = historical frame, in which the entrance window sits
+                    /// at vz = -116 mm (the par has TBEntrance 300, the window is measured at TB 336). The
+                    /// per-run value that puts the window at vz = 0 is in a1954_Be12_dv/zpad.txt.
+                    Double_t zPad = 1000.0)
 {
    gSystem->Load("libAtReconstruction.so");
    FairLogger::GetLogger()->SetLogScreenLevel("WARNING");
@@ -113,7 +117,8 @@ void fitGenfit_Be12(TString fileName = "run_0142", Long64_t nEvents = -1,
    std::cout << "  particle: pdg=" << pdg << " massAmu=" << massAmu << " Z=" << Z << " (proton)\n";
    auto fitter = std::make_unique<EventFit::AtGenfitter>(bField, pdg, massAmu, Z, elossFile, !matEffects, minIter,
                                                          maxIter);
-   fitter->SetZPadPlane(1000.0);
+   fitter->SetZPadPlane(zPad);
+   printf("  ZPadPlane = %.2f mm\n", zPad);
    fitter->SetMeasSigma(measSigma);
 
    // ---- material model ------------------------------------------------------------------------

@@ -34,7 +34,7 @@ const double kE_C = 1.602176634e-19;
 std::unique_ptr<EventFit::AtFitterUKF> MakeHypothesis(const TString &name, int bFieldSign, double bFieldMag,
                                                       double gasDensity, double measSigma, double momSigmaFrac,
                                                       int nIter, int minClusters, bool refTrack = false,
-                                                      double refInflation = 4.0)
+                                                      double refInflation = 4.0, double zPad = 1000.0)
 {
    auto it = kParticleTable.find(name);
    if (it == kParticleTable.end()) {
@@ -61,7 +61,7 @@ std::unique_ptr<EventFit::AtFitterUKF> MakeHypothesis(const TString &name, int b
    ukf->SetNIterations(nIter);
    ukf->SetUseRefTrack(refTrack);
    ukf->SetRefTrackInflation(refInflation);
-   ukf->SetZPadPlane(1000.0);
+   ukf->SetZPadPlane(zPad);
    return ukf;
 }
 } // namespace
@@ -70,7 +70,7 @@ void fitUKF_Be12(TString fileName = "run_0142", Long64_t nEvents = -1, TString p
                  Int_t bFieldSign = -1, Double_t bFieldMag = 2.85, Double_t gasDensity = 3.308e-5, TString outSuffix = "",
                  TString ioDir = "/home/yassid/a1954_Be12_reco/", Double_t measSigma = 0.5, Double_t momSigmaFrac = 0.1,
                  Int_t nIter = 1, Int_t minClusters = 10, TString outDir = "", Bool_t refTrack = false,
-                 Double_t refInflation = 4.0)
+                 Double_t refInflation = 4.0, Double_t zPad = 1000.0)
 {
    gSystem->Load("libAtReconstruction.so");
    FairLogger::GetLogger()->SetLogScreenLevel("WARNING");
@@ -109,7 +109,7 @@ void fitUKF_Be12(TString fileName = "run_0142", Long64_t nEvents = -1, TString p
    for (int i = 0; i < toks->GetEntries(); ++i) {
       TString pname = ((TObjString *)toks->At(i))->GetString().Strip(TString::kBoth);
       auto hypo = MakeHypothesis(pname, bFieldSign, bFieldMag, gasDensity, measSigma, momSigmaFrac, nIter, minClusters,
-                                 refTrack, refInflation);
+                                 refTrack, refInflation, zPad);
       if (hypo) {
          multi->AddHypothesis(std::move(hypo), pname.Data(), 0);
          std::cout << "  + hypothesis: " << pname << std::endl;
