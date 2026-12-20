@@ -1,0 +1,9 @@
+#include "/home/yassid/a1954_Be12_finder_test/hi2.C"
+void ev3(){gStyle->SetOptStat(0);struct E{int r,e;const char*t;};E v[]={{144,3059,"run 144, event 3059"},{159,2703,"run 159, event 2703"},{200,10967,"run 200, event 10967"}};int col[]={kBlue+1,kRed+1,kGreen+2,kOrange+7,kViolet+1,kAzure+7};
+ TString B="/home/yassid/a1954_Be12_finder_test/tc/";auto*c=new TCanvas("c","",1650,1050);c->Divide(3,2);int k=0;
+ for(auto&q:v){++k;std::vector<TGraph*> xy,rz;auto*a1=new TGraph,*a2=new TGraph;
+  TFile fs(B+Form("slim/run_%04d_slim.root",q.r));auto*s=(TTree*)fs.Get("cbmsim");TClonesArray*a=nullptr;s->SetBranchAddress("AtPatternEvent",&a);s->GetEntry(q.e);for(auto&z:((AtPatternEvent*)a->At(0))->GetTrackCand()){auto&t=const_cast<AtTrack&>(z);auto*g=new TGraph,*h2=new TGraph;for(auto&h:t.GetHitArray()){auto p=h->GetPosition();g->AddPoint(p.X(),p.Y());h2->AddPoint(1000-p.Z(),hypot(p.X(),p.Y()));}xy.push_back(g);rz.push_back(h2);}
+  TFile fr(B+Form("reco/run_%04d_reco.root",q.r));auto*rt=(TTree*)fr.Get("cbmsim");TClonesArray*ea=nullptr;rt->SetBranchStatus("*",0);rt->SetBranchStatus("AtEventH*",1);rt->SetBranchAddress("AtEventH",&ea);rt->GetEntry(q.e);for(auto&h:((AtEvent*)ea->At(0))->GetHits()){auto p=h->GetPosition();a1->AddPoint(p.X(),p.Y());a2->AddPoint(1000-p.Z(),hypot(p.X(),p.Y()));}
+  printf("%d %d tracks %zu hits %d\n",q.r,q.e,xy.size(),a1->GetN());
+  for(int p=0;p<2;++p){c->cd(k+3*p);gPad->SetLeftMargin(.13);gPad->SetRightMargin(.03);gPad->SetBottomMargin(.12);gPad->SetTicks();if(!p)gPad->DrawFrame(-280,-280,280,280,Form("%s;x (mm);y (mm)",q.t));else gPad->DrawFrame(-150,0,1000,280,";z along the beam (mm);distance from the beam axis (mm)");auto st=[](TGraph*g,int cl,double z){g->SetMarkerStyle(20);g->SetMarkerSize(z);g->SetMarkerColor(cl);if(g->GetN())g->Draw("P");};st(p?a2:a1,kGray+1,.35);for(size_t i=0;i<xy.size();++i)st(p?rz[i]:xy[i],col[i%6],.5);}}
+ c->SaveAs("events_3tracks.png");}

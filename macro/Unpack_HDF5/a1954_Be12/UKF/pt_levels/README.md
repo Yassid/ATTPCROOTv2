@@ -29,14 +29,28 @@ peaks are separated. TC has more tritons but the valleys fill in, so it is the c
 |---|---|
 | `fit75.C`, `hi.C`, `hi2.C`, `mt95.C` | checks of the 7.5 and 9.5 MeV peaks |
 | `global_fit/export_sim.C`, `gfit.py`, `explot.C` | global Ex fit: simulated state shapes plus 9Be+n, 6He+a, 8Be+2n phase space |
-| `coincidence/coinc.C`, `ana.py`, `alpha.py`, `plot.C` | extra tracks in triton events, helium from the 10Be* breakup |
+| `coincidence/coinc.C`, `ana.py`, `alpha.py`, `plot.C` | extra tracks in triton events |
 | `coincidence/alpha_reach.py`, `vis.py` | kinematic visibility of the fragments (no energy loss, no tracking) |
 | `coincidence/mklist.py`, `angles.C`, `mm.py` | directions for the missing mass |
 | `spyral/` | Spyral 1.1.2 configuration and check, runs 216-218 |
 
 Simulation at fixed Ex: `macro/Simulation/ATTPC/12Be_pt/ex_grid_Be12pt.sh`.
 
-Status: the global fit has only been dry-run, the simulation grid was still being produced. The missing mass and
-Spyral are not finished. The coincidences use TC tritons: 118 events with a forward Z = 2 track from the triton vertex,
-none in the g.s. or 3.37 MeV regions. 6He is not excluded above about 1.2 Tm. The scripts read and write under
-`~/a1954_Be12_*` (paths are hard-coded).
+| `coincidence/mm*.py`, `mmplot.C` | first missing mass, from the Spyral-style estimate |
+| `coincidence/frag_list.py`, `frag_filter.C`, `fitFrag.C`, `fragdump.C`, `mmg.py`, `mmgplot.C` | fragments refitted with GENFIT as alpha and 6He, missing mass |
+| `coincidence/is10be.py`, `twoplot.C` | two-body test of the 10Be hypothesis |
+| `coincidence/three*.py`, `evd.C`, `ev3.C` | events with three or more tracks, event displays |
+| `global_fit/kin.C` | triton energy against angle with the line of each state |
+
+Status of the coincidences (TC tritons, all 75 runs): 118 triton events have a forward heavy track from the same vertex.
+- Triton above 30 MeV: mostly 10Be recoils. 43 of 53 balance the triton transverse momentum with Z = 4.
+- Triton at 10-30 MeV: 56 events that are not 10Be (angle 12 deg measured, 3 deg predicted) and not 9Be+n.
+  An alpha from 6He+alpha fits the kinematics but is not proven.
+- dE/dx does not separate He from Be here. The 10Be recoils have the same value as the other fragments.
+- No event with both fragments was found. The missing-mass scale drifts with Ex, so 6He g.s. and 2+ are not separated.
+- No alpha branching ratio or limit should be taken from this. Only 2 events fall at 7-8 MeV and 1 at 9-10 MeV.
+
+`AtGenfitter` seeds the momentum with |q| = e. `frag_filter.C` doubles the track radius so that Z = 2 starts correctly.
+
+Status of the rest: the global fit runs, the simulation grid is half done. Spyral is not finished.
+The scripts read and write under `~/a1954_Be12_*` (paths are hard-coded).

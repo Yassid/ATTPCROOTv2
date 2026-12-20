@@ -1,0 +1,5 @@
+void fragdump(){std::vector<std::array<double,2>> L;{std::ifstream f("frag_list.txt");double r,e,n,q;while(f>>r>>e>>n>>q)L.push_back({r,e});}FILE*o=fopen("fit/fits.csv","w");
+ for(TString h:{"frag_genfit_alpha","frag_genfit_he6","trit_genfit_triton"}){TFile f("fit/"+h+".root");auto*t=(TTree*)f.Get("cbmsim");TClonesArray*c=nullptr;t->SetBranchAddress("AtTrackingEvent",&c);int n=0,g=0;
+  for(int i=0;i<t->GetEntries();++i){t->GetEntry(i);if(!c->GetEntries())continue;for(auto&k:((AtTrackingEvent*)c->At(0))->GetFittedTracks()){if(!k)continue;auto&m=k->GetTrackMetadata();auto&a=k->GetKinematics();auto&x=k->GetKinematicsXtr();auto v=k->GetVertex(0);double r=m->GetNdf()>0?m->GetChi2()/m->GetNdf():-1;++n;g+=r>0&&r<5;
+   fprintf(o,"%s,%d,%.0f,%.0f,%.4f,%.4f,%.3f,%.3f,%.4f,%.3f,%.3f,%.1f,%.1f,%.1f\n",h(h.Last('_')+1,9).Data(),i,L[i][0],L[i][1],r,a.kineticEnergy,a.theta*57.29578,a.phi*57.29578,x.kineticEnergy,x.theta*57.29578,x.phi*57.29578,v.X(),v.Y(),v.Z());}}
+  printf("%s entries %lld fitted %d chi2<5 %d\n",h.Data(),t->GetEntries(),n,g);}fclose(o);}
