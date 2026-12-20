@@ -1,0 +1,7 @@
+hdb_genfit --th 15 --hi 10.5 --out f_hdb_genfit_15.json
+hdb_genfit --th 10 --hi 10.5 --out f_hdb_genfit_10.json
+tc_genfit --th 15 --hi 10.5 --out f_tc_genfit_15.json
+hdb_ukf --th 15 --hi 10.5 --out f_hdb_ukf_15.json
+tc_ukf --th 15 --hi 10.5 --out f_tc_ukf_15.json
+hdb_genfit --th 15 --hi 10.5 --cont n --out f_hdb_genfit_15_n.json
+hdb_genfit --th 15 --hi 10.5 --cont n,a,2n,a2,n2 --out f_hdb_genfit_15_all.json

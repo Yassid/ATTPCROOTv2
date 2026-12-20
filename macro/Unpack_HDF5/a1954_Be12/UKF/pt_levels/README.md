@@ -52,5 +52,22 @@ Status of the coincidences (TC tritons, all 75 runs): 118 triton events have a f
 
 `AtGenfitter` seeds the momentum with |q| = e. `frag_filter.C` doubles the track radius so that Z = 2 starts correctly.
 
-Status of the rest: the global fit runs, the simulation grid is half done. Spyral is not finished.
+Global fit (preliminary, HDBSCAN + GENFIT, theta > 15 deg, KE 10-30 MeV, Ex up to 12 MeV, `global_fit/jobs2.txt`):
+
+| state | Ex (MeV) | counts | 2 x log-likelihood gain |
+|---|---|---|---|
+| 7.5 | 7.82(12) | 74(36) | 42 |
+| 9.5 | 9.58(12) | 43(18) | 13 |
+
+- The yield errors include the trade-off between the 9Be+n and 6He+alpha phase spaces. With 9Be+n alone: 62(11) and 35(11).
+- Stopping the fit at 10.5 MeV lets phase space rise under the 9.5 MeV peak and lowers its gain to 6.
+- The simulated shapes exist up to 10 MeV. Above that the 10 MeV shape is shifted until the grid is finished.
+- TC + GENFIT and HDBSCAN + UKF put the 9.5 MeV peak at the edge of its allowed range (9.1 MeV), gains 8 and 2.5.
+- The four finder and fitter combinations use the same 75 runs. They are cross-checks, not separate data sets.
+
+`global_fit/trk.C` + `chains.py` compare the four chains. Simulated resolution at 9.56 MeV: GENFIT 0.16-0.17 MeV, UKF 0.33-0.34 MeV.
+HDBSCAN and TC have the same simulated resolution. Their difference is a systematic uncertainty on the 9.5 MeV yield.
+`j2t.py` + `gfplot.C`, `gfplot12.C` draw the fits.
+
+Pending: significance of the 9.5 MeV peak from simulated spectra, the grid above 10 MeV, Spyral.
 The scripts read and write under `~/a1954_Be12_*` (paths are hard-coded).

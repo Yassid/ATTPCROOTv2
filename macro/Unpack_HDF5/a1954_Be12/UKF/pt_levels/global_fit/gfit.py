@@ -4,7 +4,7 @@ import argparse, glob, json, re, numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.optimize import minimize
 P = argparse.ArgumentParser(); P.add_argument("chain"); P.add_argument("--th", type=float, default=15); P.add_argument("--klo", type=float, default=10)
-P.add_argument("--khi", type=float, default=30); P.add_argument("--lo", type=float, default=-2); P.add_argument("--hi", type=float, default=12); P.add_argument("--toys", type=int, default=0); P.add_argument("--out", default=""); P.add_argument("--cont", default="n,a,2n", help="n=9Be+n a=6He+a 2n=8Be+2n a2=6He(2+)+a n2=9Be(5/2-)+n")
+P.add_argument("--khi", type=float, default=30); P.add_argument("--lo", type=float, default=-2); P.add_argument("--hi", type=float, default=12); P.add_argument("--toys", type=int, default=0); P.add_argument("--out", default=""); P.add_argument("--seed", type=int, default=1); P.add_argument("--only", default="7.5,9.5"); P.add_argument("--cont", default="n,a,2n", help="n=9Be+n a=6He+a 2n=8Be+2n a2=6He(2+)+a n2=9Be(5/2-)+n")
 a = P.parse_args(); DX = .02; X0, X1 = -8., 22.; NF = int(round((X1-X0)/DX)); W = .2; RB = int(round(W/DX)); i0 = int(round((a.lo-X0)/DX)); NB = int(round((a.hi-a.lo)/W))
 def load(f, skip):
     d = np.loadtxt(f, delimiter=",", skiprows=skip, ndmin=2); return d[(d[:,1] > a.th)&(d[:,1] < 42)&(d[:,2] > a.klo)&(d[:,2] < a.khi), 0]
@@ -65,8 +65,8 @@ chi = 2*(m-data+np.where(data > 0, data*np.log(np.maximum(data, 1)/m), 0)).sum()
 print(f"\n=== {a.chain} th>{a.th:g} KE {a.klo:g}-{a.khi:g} Ex {a.lo:g}..{a.hi:g}: {data.sum():.0f} counts, deviance {chi:.1f}/{NB} bins; extra sigma {p[-2]:.2f}({e[-2]:.2f}), gs/3.37 shift {p[-1]:+.2f}({e[-1]:.2f})")
 for i, n in enumerate([s[0] for s in ST]+list(CONT)+["flat"]):
     t = f" Ex {p[NS+NC+1+i-2]:.2f}({e[NS+NC+1+i-2]:.2f})" if 2 <= i < NS else ""; print(f"  {n:7s} reactions {p[i]:6.0f}({e[i]:4.0f})  counts {p[i]*eff[i]:6.1f}({e[i]*eff[i]:4.1f}){t}")
-rng = np.random.default_rng(1); res = {}
-for n in ("7.5", "9.5"):
+rng = np.random.default_rng(a.seed); res = {}
+for n in a.only.split(","):
     F0 = fit(data, (n,)); q = 2*(F0.fun-F.fun); s = f"  without {n}: q = {q:.1f} (2 params)"
     if a.toys:
         p0 = F0.x.copy(); p0[:NS+NC+1] *= SC; m0 = mu(p0); k = 0

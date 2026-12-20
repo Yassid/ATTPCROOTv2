@@ -1,0 +1,6 @@
+hdb_genfit --th 15 --hi 12 --cont n --out g_hdb_genfit_15_12n.json
+hdb_genfit --th 15 --hi 12 --out g_hdb_genfit_15_12.json
+hdb_genfit --th 10 --hi 12 --out g_hdb_genfit_10_12.json
+hdb_genfit --th 15 --hi 13 --out g_hdb_genfit_15_13.json
+tc_genfit --th 15 --hi 12 --out g_tc_genfit_15_12.json
+hdb_ukf --th 15 --hi 12 --out g_hdb_ukf_15_12.json
