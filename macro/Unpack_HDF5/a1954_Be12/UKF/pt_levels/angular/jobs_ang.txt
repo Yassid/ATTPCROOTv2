@@ -1,0 +1,5 @@
+hdb_ctrl hdb_ctrl n ang/hdb_n.json
+hdb_ctrl hdb_ctrl n,a,2n ang/hdb_3.json
+hdb_circ hdb_circ n ang/circ_n.json
+tc_repo tc_repo n ang/tc_n.json
+tc_repo tc_repo n,a,2n ang/tc_3.json

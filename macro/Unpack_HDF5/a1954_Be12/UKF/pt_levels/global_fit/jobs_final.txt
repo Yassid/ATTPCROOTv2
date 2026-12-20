@@ -1,0 +1,13 @@
+hdb_ctrl --th 15 --hi 12 --cont n --out fin_ctrl_n12.json
+hdb_ctrl --th 15 --hi 12 --out fin_ctrl_3ps12.json
+hdb_ctrl --th 15 --hi 13 --out fin_ctrl_3ps13.json
+hdb_ctrl --th 10 --hi 12 --out fin_ctrl_th10.json
+hdb_ctrl --th 20 --hi 12 --out fin_ctrl_th20.json
+hdb_ctrl --th 15 --klo 12 --hi 12 --out fin_ctrl_klo12.json
+hdb_ctrl --th 15 --khi 26 --hi 12 --out fin_ctrl_khi26.json
+hdb_repo --th 15 --hi 12 --out fin_repo_3ps12.json
+hdb_circ --th 15 --hi 12 --out fin_circ_3ps12.json
+hdb_circ --th 15 --hi 13 --out fin_circ_3ps13.json
+tc_repo --th 15 --hi 12 --out fin_tc_3ps12.json
+hdb_ukf --th 15 --hi 12 --out fin_ukf_3ps12.json
+hdb_ctrl --th 15 --hi 13 --extra 10.57,11.76 --out fin_ctrl_ex13.json

@@ -52,22 +52,47 @@ Status of the coincidences (TC tritons, all 75 runs): 118 triton events have a f
 
 `AtGenfitter` seeds the momentum with |q| = e. `frag_filter.C` doubles the track radius so that Z = 2 starts correctly.
 
-Global fit (preliminary, HDBSCAN + GENFIT, theta > 15 deg, KE 10-30 MeV, Ex up to 12 MeV, `global_fit/jobs2.txt`):
+Global fit with the complete simulation grid (6 to 14 MeV, `global_fit/final.sh`, `gfit2.py`). HDBSCAN + GENFIT,
+theta > 15 deg, KE 10-30 MeV, Ex up to 12 MeV, three phase spaces:
 
 | state | Ex (MeV) | counts | 2 x log-likelihood gain |
 |---|---|---|---|
-| 7.5 | 7.82(12) | 74(36) | 42 |
-| 9.5 | 9.58(12) | 43(18) | 13 |
+| 7.5 | 7.85(9) | 83(16) | 38 |
+| 9.5 | 9.56(11) | 52(21) | 10 |
 
-- The yield errors include the trade-off between the 9Be+n and 6He+alpha phase spaces. With 9Be+n alone: 62(11) and 35(11).
-- Stopping the fit at 10.5 MeV lets phase space rise under the 9.5 MeV peak and lowers its gain to 6.
-- The simulated shapes exist up to 10 MeV. Above that the 10 MeV shape is shifted until the grid is finished.
-- TC + GENFIT and HDBSCAN + UKF put the 9.5 MeV peak at the edge of its allowed range (9.1 MeV), gains 8 and 2.5.
+- With 9Be+n alone: 59(11) and 30(12) counts, gains 35 and 7.6.
+- The 7.5 MeV peak is needed in every variation (gain 23 to 57).
+- The 9.5 MeV gain is 5.7 to 10.8 for HDBSCAN with other cuts, 4 for TC and 1 for UKF. It is a hint, not an observation.
+- Simulated spectra without the 9.5 MeV state that reach the observed gain (`pval.py`):
+  all hits 2 of 900 (three phase spaces) and 4 of 500 (9Be+n only). With every hit more than 12 mm off the circle
+  removed, 17 of 500 and 11 of 500. This is 1.8 to 2.8 sigma, without the choice of finder and cuts.
+- Two halves of the runs (`track_quality/halves.py`) give 9.66(20) and 9.56(21) MeV, each weak alone.
+- An angle correction that depends on the vertex or on phi (`track_quality/calib.py`) does worse on runs left out of
+  its fit. It is not used.
+- States at 10.57 and 11.76 MeV are not needed.
+- The 6 and 7.5 MeV peaks are both about 0.25 MeV high in the data. The simulation does not show this.
 - The four finder and fitter combinations use the same 75 runs. They are cross-checks, not separate data sets.
+
+`track_quality/` compares HDBSCAN and TC tracks and refits the tritons after stray-hit removal (`clean_in.C`, `stray.py`).
+HDBSCAN tracks carry more stray hits. Removing them strictly weakens the 9.5 MeV peak but does not remove it.
 
 `global_fit/trk.C` + `chains.py` compare the four chains. Simulated resolution at 9.56 MeV: GENFIT 0.16-0.17 MeV, UKF 0.33-0.34 MeV.
 HDBSCAN and TC have the same simulated resolution. Their difference is a systematic uncertainty on the 9.5 MeV yield.
 `j2t.py` + `gfplot.C`, `gfplot12.C` draw the fits.
 
-Pending: significance of the 9.5 MeV peak from simulated spectra, the grid above 10 MeV, Spyral.
+Spyral, runs 216-218: estimates agree with GENFIT (`spyral/pid.py`, `pidplot.C`). Pending: the triton gate and the solver.
 The scripts read and write under `~/a1954_Be12_*` (paths are hard-coded).
+
+## Angular distributions and DWBA (2026-12-20, preliminary)
+
+`angular/angfit10.py` fits eight theta_cm bins (12 to 75 deg, theta_lab > 10 deg) at the same time. Peak positions and width are
+shared. Yields, background and a small energy shift are free in each bin. Every bin fits (probability 23 to 90 %).
+
+- The ground state follows the L = 0 curve and the 3.37 MeV state follows the 2+ curve, with both finders.
+- The 7.5 MeV yield is high at 12-20 deg, low at about 32-53 deg and higher again above 53 deg, with both finders. Its spin is open.
+- The 9.5 MeV yield is mostly at 12-20 deg: 16(7) counts with HDBSCAN and 24(9) with TC. Most other bins give upper limits.
+- The 12-20 deg tritons are at the 10 MeV energy cut. The acceptance there still has to be tested by moving the cut.
+
+`dwba/` has the FRESCO calculation: one-step pickup of a two-neutron cluster with global optical potentials. It is a guide and not
+an absolute answer. Strengths relative to the 3.37 MeV state depend on the neutron configuration and are only indicative.
+In FRESCO the Q-value belongs to the exit partition. The output must print a binding-energy DISCREPANCY of zero.

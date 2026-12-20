@@ -1,0 +1,8 @@
+hdb_ctrl --th 15 --hi 12 --cont n --out s_hdb_ctrl.json
+hdb_repo --th 15 --hi 12 --cont n --out s_hdb_repo.json
+hdb_circ --th 15 --hi 12 --cont n --out s_hdb_circ.json
+tc_repo --th 15 --hi 12 --cont n --out s_tc_repo.json
+hdb_ctrl --th 15 --hi 12 --out s_hdb_ctrl_3ps.json
+hdb_ctrl --th 15 --hi 12 --cont n --extra 10.57,11.76 --out s_hdb_ctrl_ex.json
+hdb_circ --th 15 --hi 12 --out s_hdb_circ_3ps.json
+hdb_circ --th 15 --hi 12 --cont n --extra 10.57,11.76 --out s_hdb_circ_ex.json
