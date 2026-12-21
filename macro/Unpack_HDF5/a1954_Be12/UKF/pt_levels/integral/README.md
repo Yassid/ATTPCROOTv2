@@ -49,3 +49,15 @@ split events only 11 land in the triton gate. `noclean.sh` (ms 3 + cleaner off) 
 Runs 142 and 143 have malformed FRIB scaler datasets that stop Spyral after Pointcloud. `spyral/redo_scaler.sh` reruns
 them with `PYTHONPATH=spyral/scalerpatch` (a sitecustomize that skips malformed scaler events, needed because the
 driver uses the spawn start method).
+
+## Angular distributions (`angular/`, 2026-12-21)
+Simultaneous Ex fit in 8 theta_cm bins (12 20 26 32 39 46 53 61 75), 63-run data (`csv/data_int63.csv`, identical
+to all 75 runs in the cuts: 473 = 473), new simulation templates, theta_lab 10-42, KE 10-30. `run_ang.sh` runs
+`angfit_int.py` (copy of the amplitude-gate `../angular/angfit10.py`, paths only) with 9Be+n and with the three phase
+spaces, `j2ang.py` writes text, `pang.C` draws (log scale). Yield / sr is acceptance corrected, NOT absolute.
+Acceptance for the DWBA shape weights from `mkacc.py`. Shape chi2 (9Be+n, 3 phase spaces nearly identical):
+- g.s.: L = 0 0.8 / 5 (isotropic 5.6).
+- 3.37: 2+ 6.2 / 5 (isotropic 13.7).
+- 7.5: 2+ 30.6 / 7, 3- 13.9 / 7, isotropic 7.0 / 7. Yield at 26-39 and 53-75, the 2+ shape fails.
+- 9.5: 2+ 6.3 / 7, isotropic 6.2 / 7. Yield concentrated at 20-26 (10 counts), limits or about 10 / sr elsewhere.
+The 12-20 bin has only 9 counts (edge of KE > 10).
