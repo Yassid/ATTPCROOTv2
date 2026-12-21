@@ -27,7 +27,9 @@ void unpackReco_Be12(TString fileName = "run_0142", Long64_t nEvents = 0, Bool_t
                      // pidMinPoints is the plane the persisted PID is computed on, and it CANNOT be
                      // re-cut afterwards: any gate drawn later must be drawn on this same value.
                      // AtSpyralPID's own default is 30; the rejection knee is at 15-20.
-                     Bool_t doPID = kTRUE, Int_t pidMinPoints = 30, Double_t pidZTieTol = 0.0)
+                     Bool_t doPID = kTRUE, Int_t pidMinPoints = 30, Double_t pidZTieTol = 0.0,
+                     // HDBSCAN fragment join: "mover" (motion then overlap, the production default), "overlap" (Spyral-like), "none"
+                     TString hdJoin = "mover")
 {
    gSystem->Load("libAtReconstruction.so");
    gSystem->Load("libAtTools.so");
@@ -119,13 +121,13 @@ void unpackReco_Be12(TString fileName = "run_0142", Long64_t nEvents = 0, Bool_t
       p->SetMinClusterSize(hdMcs);
       p->SetMinSamples(hdMs);
       p->SetClusterSelectionEpsilon(10.0);
-      p->SetJoinMethod("mover");
+      p->SetJoinMethod(hdJoin.Data());
       p->SetMinClusterSizeJoin(15);
       p->SetCircleOverlapRatio(0.25);
       p->SetMotionGapTol(40);
       p->SetMotionAngleTol(35);
       praAlgo = std::move(p);
-      std::cout << "PRA   : AtTrackFinderHDBSCAN mover" << std::endl;
+      std::cout << "PRA   : AtTrackFinderHDBSCAN join " << hdJoin << std::endl;
    } else {
       auto p = std::make_unique<AtPATTERN::AtTrackFinderTC>();
       p->SetClusterRadius(15.0);
