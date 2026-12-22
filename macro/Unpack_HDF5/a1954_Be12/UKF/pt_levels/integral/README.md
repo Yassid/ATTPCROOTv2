@@ -101,3 +101,12 @@ GENFIT misses real tritons. Their 9.5 alone is weak (q 3.3), resolution worse (e
 Global fit KE > 6: 610 counts, flat background 135 (31 at KE > 10), peaks and 7.5/9.5 q unchanged. Angular: 3.37 is 2+ down
 to 12-20 deg cm (2+ 6.9 / 7, isotropic 32.2). g.s. reaches 12-26 deg but shows no L = 0 minimum near 22 deg (L0 12.7 / 7,
 isotropic 11.7). Those g.s. points sit on a large flat background at the acceptance edge: inconclusive.
+
+## Where GENFIT loses tritons (2026-12-22, `spyral/lost/`)
+The 596 Spyral-only tracks (in cuts, no GENFIT v2 partner) were traced through the ATTPCROOT chain (`trace.C`, `classify.py`, output `classify.out`).
+85 are common tracks whose vertex differs by about 21 mm (the 20 mm match was too tight). Losses: finder 322 (136 events whose only
+HDBSCAN track fails the estimator, 58 tritons merged with the beam into a track near 0 deg, 128 other), v2 PID gate 113 (just outside,
+sqd 18.0 at Brho 1.12), IC 28, fit 8.
+Spyral railing: 212 of the 942 Spyral tracks in cuts have vertex_z == 0 exactly (solver boundary). Their Ex is unreliable and they are
+mostly continuum. Without them (`SPYOK_th10.log`, `global_fit_spyral_railed.png`): 615 counts, extra sigma 0.39, g.s. 48, 3.37 48,
+~6 at 6.21(4), 7.5 at 7.76(8) q 71.6, 9.5 51 counts at 9.75(14) q 13.6. Always drop vertex_z == 0 in Spyral.
