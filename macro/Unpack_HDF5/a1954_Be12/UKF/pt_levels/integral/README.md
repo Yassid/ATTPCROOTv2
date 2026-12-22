@@ -87,3 +87,17 @@ Adopted fit (v2 gate, theta 10-42, KE 10-30): ~6 at 6.38(4), 7.5 at 7.76(8), 9.5
 nearest known levels. `v2/gfit5.py` adds a linear Ex scale fixed by the g.s. and 3.37: slope +5.7(2.9) % (KE 16-30: +8.5(3.9) %),
 corrected 6.19(14), 7.49(18), 9.37(26). Two anchors only, so NOT adopted. Quote the fitted energies with a scale systematic
 of about 0.2-0.4 MeV above 6 MeV (Yassid, 2026-12-22).
+
+## Spyral with Yassid's gate (2026-12-22, `spyral/gate/`)
+Gate `spyral/gate/triton_pt.json` drawn in `triton_gate_12Be.ipynb` on the 63 runs. InterpSolver on all runs, same cuts as
+GENFIT (theta_lab 10-42, KE 10-30, vz >= 116.1 with Spyral vertex_z + 173.9 mm). Fit with the GENFIT v2 templates + free
+extra width (approximate for Spyral): 786 counts (GENFIT 512), extra sigma 0.51 (0.31). g.s. 54, 3.37 67, ~6 250 at 6.16(8),
+7.5 139 at 7.71(16) q 46.4, 9.5 73 at 9.79(19) q 12.7, toys 0/600 (largest toy q 9.2): p < 0.0017, above 2.9 sigma.
+Track match (`match.py`): about 2/3 of the GENFIT tracks have a Spyral partner, Ex(Spyral) - Ex(GENFIT) = -0.11 MeV at every
+Ex (no theta correction on the Spyral side). Spyral-only tracks (588, disjoint from GENFIT): g.s. 26 and 3.37 36 counts, so
+GENFIT misses real tritons. Their 9.5 alone is weak (q 3.3), resolution worse (extra sigma 0.60).
+
+## Lower KE cut (`angular_ke/`, KE > 6 and 8)
+Global fit KE > 6: 610 counts, flat background 135 (31 at KE > 10), peaks and 7.5/9.5 q unchanged. Angular: 3.37 is 2+ down
+to 12-20 deg cm (2+ 6.9 / 7, isotropic 32.2). g.s. reaches 12-26 deg but shows no L = 0 minimum near 22 deg (L0 12.7 / 7,
+isotropic 11.7). Those g.s. points sit on a large flat background at the acceptance edge: inconclusive.
