@@ -1,0 +1,7 @@
+# yields: yields_gs_chi0.2.txt; IC cut npulse==1 & 1074<=icmax<=1201; vz window 0.6 m; n_d dz = 1.1859e-06 mb^-1 per ion
+# runs with yields 101, with scalers+IC 97, estimated from yield [22, 32, 35, 39]  (3.0% of beam)
+# Ngs/N_eff flatness   : chi2/ndf 3556.2/84, rms 22.2%   (runs with Ngs>100)
+# Ngs/live-IC flatness : chi2/ndf 4902.0/84, rms 28.3%   (no composition correction)
+N_eff measured  = 6.9579e+08
+N_eff total     = 7.1747e+08
+L_scal          = 850.82 mb^-1   (counts per mb of cross section, before efficiency)
