@@ -79,3 +79,5 @@ Angular distributions with the v2 gate (`angular_v2/`, shape chi2 with 9Be+n):
 - g.s. L = 0 1.5 / 5 (isotropic 7.8). 3.37 2+ 4.7 / 5 (isotropic 17.2).
 - 7.5: 2+ 26.2 / 7, 3- 10.4 / 7, isotropic 6.2 / 7. Not a 2+.
 - 9.5: 2+ 7.2 / 7, isotropic 7.8 / 7, not constrained. Its yield sits at 20-26 deg (12 counts).
+Global-fit figure with the v2 gate: `v2/global_fit_v2.png` from `v2/gfplot_v2.C` (text files from the fit jsons: x, data,
+total, non-state sum, then g.s., 3.37, 6, 7.5, 9.5).
