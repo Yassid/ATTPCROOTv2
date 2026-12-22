@@ -61,3 +61,21 @@ Acceptance for the DWBA shape weights from `mkacc.py`. Shape chi2 (9Be+n, 3 phas
 - 7.5: 2+ 30.6 / 7, 3- 13.9 / 7, isotropic 7.0 / 7. Yield at 26-39 and 53-75, the 2+ shape fails.
 - 9.5: 2+ 6.3 / 7, isotropic 6.2 / 7. Yield concentrated at 20-26 (10 counts), limits or about 10 / sr elsewhere.
 The 12-20 bin has only 9 counts (edge of KE > 10).
+
+## ADOPTED 2026-12-22: v2 triton gate on the min samples 8 production
+`triton_12Be_int_v2.json` (Yassid, from the suggestion): lower edge at 0.88 of the triton line (x 0.86) for Brho <= 1.0 Tm,
+straight join to the old edge at 1.1-1.27, unchanged above. Why: the 0.88 strip carries tritons at KE 10-18 (6 MeV peak
+23 of 47 counts at KE 10-13) and only continuum at KE 18-30. `v2/regate.sh` regates both productions and both simulations.
+Fits (`v2/fits/`, new templates through the v2 gate, theta 10-42, KE 10-30):
+- min samples 8: 512 counts (old gate 420). 7.5 Ex 7.76 q 52.8. 9.5 Ex 9.73(16) q 9.7, toys 3/600 p 0.005 = 2.6 sigma,
+  fixed 9.56 q 8.6, He-side background q 7.5, KE 16-30 q 3.7.
+- min samples 3: 553 counts, 7.5 q 40.4, 9.5 q 2.7 (0.9 sigma).
+Min samples 3 (`ms3/`, full production): peaks unchanged, +25 tracks at Ex 10-12 (continuum), 9.5 window 43 -> 38 with
+about 20 % of the tracks changing (`v2/cmp95.py`). Kept as a systematic. The 9.5 stays a HINT: it depends on the finder.
+Spyral (`spyral/band.py`): its excess is mostly deuterons from the provisional wide gate. The real part is the low-KE tritons
+below the old gate edge, which the v2 gate recovers.
+
+Angular distributions with the v2 gate (`angular_v2/`, shape chi2 with 9Be+n):
+- g.s. L = 0 1.5 / 5 (isotropic 7.8). 3.37 2+ 4.7 / 5 (isotropic 17.2).
+- 7.5: 2+ 26.2 / 7, 3- 10.4 / 7, isotropic 6.2 / 7. Not a 2+.
+- 9.5: 2+ 7.2 / 7, isotropic 7.8 / 7, not constrained. Its yield sits at 20-26 deg (12 counts).
