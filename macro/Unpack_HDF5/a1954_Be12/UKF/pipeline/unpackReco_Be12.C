@@ -29,7 +29,10 @@ void unpackReco_Be12(TString fileName = "run_0142", Long64_t nEvents = 0, Bool_t
                      // AtSpyralPID's own default is 30; the rejection knee is at 15-20.
                      Bool_t doPID = kTRUE, Int_t pidMinPoints = 30, Double_t pidZTieTol = 0.0,
                      // HDBSCAN fragment join: "mover" (motion then overlap, the production default), "overlap" (Spyral-like), "none"
-                     TString hdJoin = "mover")
+                     TString hdJoin = "mover",
+                     // HDBSCAN allow_single_cluster (class default true). false recovers the tritons that true merges
+                     // with the rest of the event (2026-12-22: 241 of 322 lost 12Be(p,t) events). sklearn/Spyral: false.
+                     Bool_t hdSingle = kTRUE)
 {
    gSystem->Load("libAtReconstruction.so");
    gSystem->Load("libAtTools.so");
@@ -126,8 +129,9 @@ void unpackReco_Be12(TString fileName = "run_0142", Long64_t nEvents = 0, Bool_t
       p->SetCircleOverlapRatio(0.25);
       p->SetMotionGapTol(40);
       p->SetMotionAngleTol(35);
+      p->SetAllowSingleCluster(hdSingle);
       praAlgo = std::move(p);
-      std::cout << "PRA   : AtTrackFinderHDBSCAN join " << hdJoin << std::endl;
+      std::cout << "PRA   : AtTrackFinderHDBSCAN join " << hdJoin << " single " << hdSingle << std::endl;
    } else {
       auto p = std::make_unique<AtPATTERN::AtTrackFinderTC>();
       p->SetClusterRadius(15.0);

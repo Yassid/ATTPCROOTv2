@@ -110,3 +110,13 @@ sqd 18.0 at Brho 1.12), IC 28, fit 8.
 Spyral railing: 212 of the 942 Spyral tracks in cuts have vertex_z == 0 exactly (solver boundary). Their Ex is unreliable and they are
 mostly continuum. Without them (`SPYOK_th10.log`, `global_fit_spyral_railed.png`): 615 counts, extra sigma 0.39, g.s. 48, 3.37 48,
 ~6 at 6.21(4), 7.5 at 7.76(8) q 71.6, 9.5 51 counts at 9.75(14) q 13.6. Always drop vertex_z == 0 in Spyral.
+
+## Finder root cause: HDBSCAN AllowSingleCluster (2026-12-22, `swap/`, `single_off/`)
+Swap tests on the 322 finder-lost events (`swap/`): sklearn HDBSCAN with the ATTPCROOT parameters separates the triton in 90 % of them,
+on the ATTPCROOT hits or on the Spyral cloud, so neither the point cloud nor the parameters are at fault. The C++ AtTrackFinderHDBSCAN
+re-run on the dumped hits (`cppfinder*.C`) reproduces production in 97 % of events. Join and LOF changes do nothing (20 -> 25 %).
+AtTrackFinderHDBSCAN has fAllowSingleCluster = true by default (sklearn and Spyral: false). Production returned ONE cluster in 241 of
+the 322 lost events. SetAllowSingleCluster(false): lost events recovered 20 -> 83 % (join mover), controls 95 -> 99 %.
+New last argument `hdSingle` in unpackReco_Be12.C and run_reco_Be12pt.C (default kTRUE = old behaviour).
+Full re-production + simulation with it off: `single_off/prod_s1.sh`, `chain_s1.sh`, `sim_s1.sh` (launched 2026-12-22 10:01).
+Trap: build/include/AtPRA.h is stale. Compiled (ACLiC) macros must put the source include dirs first, interpreted macros are fine.

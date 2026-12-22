@@ -40,7 +40,10 @@ void run_reco_Be12pt(TString mcFile = "./data/attpcsim.root", TString outputFile
                   Bool_t useArcWalk = kFALSE, Int_t arcWalkKNN = 10,
                   // float the peaking time as the TRACE-INTEGRAL data reco does (unpackReco_Be12.C fitChi2 = -1, relErr 0.1):
                   // 0 keeps the fixed 0.720 us of every earlier sim
-                  Double_t fitChi2 = 0, Double_t relErr = 0.1)
+                  Double_t fitChi2 = 0, Double_t relErr = 0.1,
+                  // HDBSCAN allow_single_cluster: kTRUE was the class default and merged the triton with the rest of
+                  // the event in 241/322 lost 12Be(p,t) events (2026-12-22). sklearn and Spyral use false.
+                  Bool_t hdSingle = kTRUE)
 {
    TString scriptfile = "Lookup20150611.xml";
    TString dir = getenv("VMCWORKDIR");
@@ -136,8 +139,9 @@ void run_reco_Be12pt(TString mcFile = "./data/attpcsim.root", TString outputFile
       hdb->SetCircleOverlapRatio(0.25);
       hdb->SetMotionGapTol(40);
       hdb->SetMotionAngleTol(35);
+      hdb->SetAllowSingleCluster(hdSingle);
       pra = std::move(hdb);
-      std::cout << "PRA   : AtTrackFinderHDBSCAN mover (mcs " << hdMcs << ", ms " << hdMs << ")" << std::endl;
+      std::cout << "PRA   : AtTrackFinderHDBSCAN mover (mcs " << hdMcs << ", ms " << hdMs << ", single " << hdSingle << ")" << std::endl;
    }
 
    AtPRAtask *praTask = new AtPRAtask(std::move(pra));

@@ -1,0 +1,3 @@
+void itest(){ std::ifstream f("one.txt"); double a[7]; AtEvent ev; while(f>>a[0]>>a[1]>>a[2]>>a[3]>>a[4]>>a[5]>>a[6]) ev.AddHit(-1,ROOT::Math::XYZPoint(a[3],a[4],a[5]),a[6]);
+ for(bool s:{true,false}){ auto p=std::make_unique<AtPATTERN::AtTrackFinderHDBSCAN>(); p->SetMinClusterSize(20); p->SetMinSamples(8); p->SetClusterSelectionEpsilon(10.0); p->SetJoinMethod("mover"); p->SetMinClusterSizeJoin(15); p->SetCircleOverlapRatio(0.25); p->SetMotionGapTol(40); p->SetMotionAngleTol(35); p->SetAllowSingleCluster(s);
+  auto pe=p->FindTracks(ev); printf("single %d: ntracks %zu noise %zu:",s,pe->GetTrackCand().size(),pe->GetNoiseHits().size()); for(auto&t:pe->GetTrackCand())printf(" %zu",t.GetHitArray().size()); printf("\n");}}
