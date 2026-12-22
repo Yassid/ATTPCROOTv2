@@ -81,3 +81,9 @@ Angular distributions with the v2 gate (`angular_v2/`, shape chi2 with 9Be+n):
 - 9.5: 2+ 7.2 / 7, isotropic 7.8 / 7, not constrained. Its yield sits at 20-26 deg (12 counts).
 Global-fit figure with the v2 gate: `v2/global_fit_v2.png` from `v2/gfplot_v2.C` (text files from the fit jsons: x, data,
 total, non-state sum, then g.s., 3.37, 6, 7.5, 9.5).
+
+## Peak energies and the energy scale (2026-12-22)
+Adopted fit (v2 gate, theta 10-42, KE 10-30): ~6 at 6.38(4), 7.5 at 7.76(8), 9.5 at 9.73(16) MeV, all 0.1-0.2 MeV above the
+nearest known levels. `v2/gfit5.py` adds a linear Ex scale fixed by the g.s. and 3.37: slope +5.7(2.9) % (KE 16-30: +8.5(3.9) %),
+corrected 6.19(14), 7.49(18), 9.37(26). Two anchors only, so NOT adopted. Quote the fitted energies with a scale systematic
+of about 0.2-0.4 MeV above 6 MeV (Yassid, 2026-12-22).
