@@ -136,3 +136,18 @@ Fit (theta 10-42, KE 10-30, 601 counts), reactions, old baseline in brackets: g.
 Angular, chi2 / dof: g.s. L = 0 1.8 / 5, 3.37 2+ 5.1 / 6, 7.5: 3- 14.8 / 7, 2+ 29.6 / 7, isotropic 5.3 / 7.
 Open: simulated events are much emptier than the data, so losses in crowded events are not in the acceptance (embedding needed).
 Trap: `entry` in the dm.C ntuples is the index in the gated file, not the raw event number. Match productions with `evmap.C`.
+
+## Embedded acceptance (adopted 2026-12-23, `embed/`)
+Real (p,t) event, its triton removed, simulated triton hits put in (similar vertex z and azimuth, host Ex on the same side of 6.81 MeV),
+then finder, v2 gate and GENFIT of the baseline. Central value: hosts from our own fitted tritons (`~/a1954_Be12_sim_emb`, 829 hosts).
+Systematic: difference to hosts tagged by Spyral (`~/a1954_Be12_sim_embB`, 861 hosts). `runemb.sh <out> <mode> <nproc> <hosts> <oldfinder>`.
+Acceptance relative to sim_fb, ours / Spyral hosts: g.s. .90 / .84, 3.37 .90 / .87, 6.0 .94 / .83, 7.4-7.5 .97 / .88, 9-10 .99 / .94.
+About 9 % of the tritons are merged with something else in the event. Full table: `cmp.txt`.
+
+Reactions (fit error, host systematic): g.s. 288(50)(24), 3.37 239(42)(5), ~6 1275(125)(155), 7.5 440(211)(41), 9.5 197(88)(17).
+9.5 significance: 9 of 600 toys, 2.2 sigma. Angular chi2 / dof: g.s. L = 0 0.9 / 5, 3.37 2+ 3.9 / 5, 7.5: 3- 14.8 / 7, 2+ 27.4 / 7,
+isotropic 7.0 / 7. The 7.5 MeV excess at 53-75 deg cm is not caused by the finder acceptance.
+Limits: hits are combined after the pulse analysis, so pulse overlap is not simulated. Hosts are events where some tracking succeeded.
+The old finder loses more at high Ex in the data (old / new 0.67 at 10-12 MeV) than in the embedded events (about 0.8).
+Traps: Spyral drops about 16 hits of its triton. Left in the host they form a ghost track and halve the acceptance, so remove all hits
+within 10 mm. A lone triton is split in 31 % of the cases with single cluster off, but only in 1.5 % in real events.
