@@ -114,3 +114,10 @@ P2 forward keeps only 57-67 % of the all-runs value for 80 % of the beam: the ea
 **The 20-25 and 25-30 bins are not measurements here:** the fit swaps the g.s./5/2+ labels (5/2+ = 1976 vs 73 in the two
 passes) and P1/P2 flip by a factor 2. The adopted bin model is not stable on a run subset in the region where most of the
 data are.
+
+### Event displays of the excess (`hitdump.C`, `mig_events.png`)
+Run-15 excess tracks are clean helical arcs (no merging). Most events also show a vertical stripe of noise hits (all radii,
+narrow z) at the track's drift time, but g.s. events show it MORE (in/far density 7.7 vs 4.6), so it is generic
+signal-induced pickup (stronger in early runs: 168 vs 95 noise hits in the track window), not the discriminant.
+Excess tracks in run 15 carry 1.4x more charge per hit than g.s. tracks (843 vs 595); in run 110 equal (492 vs 494).
+**Effect 2 remains unexplained.**
