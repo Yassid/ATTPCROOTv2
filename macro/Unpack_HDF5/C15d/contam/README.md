@@ -43,3 +43,24 @@ run-dependent component instead of staying put. Per-block fits are low-statistic
 the forward-bin g.s./5/2+ labels swap (the elastic peak is fitted as "5/2+"), so the g.s. column is not comparable there.
 Even so, the 6.68 pair carries a large share of the run-dependent component: **the adopted 6.68 angular distribution
 cannot be quoted as a 15C(d,d') measurement until that component is identified.**
+
+## Direct Ex spectra per block, and (p,p') (2026-12-23; `blockspec.C`, `blockspec.txt`, `late_vs_pp.png`)
+`blockspec.C` calls the unmodified `binbuild()` with the adopted selection (chi2<5, vz 300-900, theta_CM 5° bins) on each
+block, **from a scratch directory** (the user's `dd_cmbins.root` is untouched, md5 checked). Per 1e8 beam, theta_CM 10-35:
+
+| | 13-44 | 49-87 | 99-133 |
+|---|---|---|---|
+| g.s. | 11503 | 13901 | 13204 |
+| smooth level (5.5-6.2, 7.5-8.5; per 100 keV) | 23.3 | 16.0 | **7.5** |
+| 6.8 peak over linear sidebands | 58 ± 17 | 48 ± 11 | 33 ± 7 |
+| 3.4-5.2 bump over sidebands | 218 ± 33 | 224 ± 23 | 172 ± 15 |
+
+- **The run-dependent component is a SMOOTH continuum.** Early minus late (bottom panel) is a structureless hump over
+  3-9 MeV with no peak at 4.2 or 6.8; it falls x3 while the peaks over it are constant within 1.3σ.
+- The per-block `angfinal` P2 drop (x3-4, above) is therefore the fit sharing that continuum into the tied pairs at low
+  statistics, not the peaks themselves.
+- Late runs (99-133, cleanest, 42k g.s.): **6.809 ± 0.034 MeV, σ 0.18** = the (p,p') 6.830 ± 0.011 (the strongest
+  (p,p') resonance). The 3-5 MeV strength is one broad bump at 4.17 ± 0.05, σ 0.72 (resolution σ ~0.4), so it is not a
+  single state: (p,p') has 4.560/5.062 there but much less strength near 3.5.
+- (p,p') comparison: `final/events.root` of the (p,p') repo, v2 selection, theta_CM 10-35 (`pp_spectrum_thcm.txt`),
+  scaled to the 3.5-9.5 area. Shape only, no cross sections.
