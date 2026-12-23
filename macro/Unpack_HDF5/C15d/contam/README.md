@@ -95,3 +95,22 @@ Macros: `perrun_mig.C`, `props.C`, `migmap.C`, `blockspec_ke.C`, `hitprobe.C`, `
 **Practical:** the peaks over the continuum are stable per beam (section above); the late runs 99-133 have the lowest
 continuum and full PID efficiency (gate pass 0.91). Restricting the (d,d') resonance analysis to runs ≥ 49 (gate pass ≥ 0.9)
 removes effect 1; effect 2 still differs x2 between 49-87 and 99-133.
+
+### Gate efficiency per run and vs Brho; attachment (`pidloss_all.C` → `gatepass_perrun.txt`, `pidgeff.C`, `attach.C`, `beampos.C`)
+- g.s.-kinematics gate pass per run: 0.36 (run 13) rising smoothly to 0.86 (run 30), plateau ~0.90 from run 37, mean 0.915
+  (0.89-0.94) for runs ≥ 60.
+- Gate efficiency vs Brho (g.s. deuterons, pattern angle 55-88): runs ≥ 49 flat 0.91-0.95 up to Brho 0.40 and IDENTICAL for
+  49-87 and 99-133; runs 13-30 0.56-0.85 and only 0.2-0.4 above Brho 0.35 → strongly Brho(Ex/angle)-dependent there.
+  ⇒ runs 13-~36 distort the spectra through the gate; the 49-87 vs 99-133 continuum difference is NOT a gate effect.
+- No electron attachment: sqrt(dE/dx)·Brho of g.s. deuterons is flat in vertex z within 2 % in every run group, so the
+  1.87x gain drift is a uniform amplification change, not gas purity.
+- Beam vertex position (median vx, vy) is stable to < 0.4 mm over the experiment.
+
+### Adopted fit on runs 49-133 (`run_blockfit_49_133.sh`, `blockfit_ATT_49_133.txt`)
+`angfinal.C` unmodified on runs ≥ 49 (gate pass ≥ 0.9; N_eff 5.58e8 = 80 % of the usable beam). `dd_cmbins.root` restored,
+md5 identical. Stable bins vs the all-runs adopted result (`~/Data/C15d_statefit/angfinal.log`):
+P1 15-20 41.0 (all 45.3), P2 15-20 8.4 (all 14.7), P2 30-35 2.8 (all 4.2), P1 30-35 2.7 (all 3.3).
+P2 forward keeps only 57-67 % of the all-runs value for 80 % of the beam: the early runs feed P2 more than their beam share.
+**The 20-25 and 25-30 bins are not measurements here:** the fit swaps the g.s./5/2+ labels (5/2+ = 1976 vs 73 in the two
+passes) and P1/P2 flip by a factor 2. The adopted bin model is not stable on a run subset in the region where most of the
+data are.
