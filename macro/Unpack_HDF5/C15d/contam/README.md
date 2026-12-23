@@ -64,3 +64,34 @@ block, **from a scratch directory** (the user's `dd_cmbins.root` is untouched, m
   single state: (p,p') has 4.560/5.062 there but much less strength near 3.5.
 - (p,p') comparison: `final/events.root` of the (p,p') repo, v2 selection, theta_CM 10-35 (`pp_spectrum_thcm.txt`),
   scaled to the 3.5-9.5 area. Shape only, no cross sections.
+
+## What the run-dependent part is (2026-12-23, second session)
+Macros: `perrun_mig.C`, `props.C`, `migmap.C`, `blockspec_ke.C`, `hitprobe.C`, `pidloss.C`, `pidband.C`, `pidloss2.C`,
+`pveto.C`, `xdist.C`, `dthyp.C` (all new; adopted gate/fit untouched; binbuild calls from a scratch dir, md5 of the user's
+`dd_cmbins.root` checked after each).
+
+**Two separate gain-correlated effects, not one:**
+
+1. **Early-run g.s. deficit = deuteron-gate loss of slow deuterons near 90°.** Pattern-level (ungated PID cache, Brho as a
+   deuteron, pattern angle 70-88°, |Ex|<1) fraction inside `pid/deuteron_C15d.json`:
+   run 14 0.40, 15 0.49, 17 0.60, 18 0.66, 23 0.76, 26 0.79, 30 0.86, ≥50 0.91-0.92 (`pidloss.C`).
+   Cause (`pidband.C`): the **gain-matched** deuteron band at Brho ~0.21 still sits at sqrt(dE/dx) 73.8 (run 14) → 41.6
+   (run 131), x1.77 (dE/dx x3.1). The gain match is anchored at Brho 0.3-0.6 and does not hold for slow, high-dE/dx tracks.
+   Consequence: g.s. (and any state at low Brho) yield per beam has a run-dependent PID efficiency; runs 13-30 worst.
+2. **The Ex 4-10 / θlab 40-60 excess is a deuteron-like population that is NOT explained yet.** Per 1e8 beam, early 1420 vs
+   late 538 in that region. Measured properties of the excess:
+   - θlab-KE map (`migmap.png`): a band at KE 0.5-4 MeV over θlab 30-75°.
+   - Long tracks (≈250 mm, 270 hits), pattern PCA angle ~40°, fitted angle ~10° larger; no beam-axis hits (`hitprobe.C`).
+   - Good fits: chi2 cuts down to 0.2 leave early/late ≈2.5 (`blockspec_ke.C`); KE>3 cut kills the states too.
+   - PID x (sqrt dE/dx relative to the run's own deuteron band) 1.0-1.3, i.e. deuteron-like, slightly heavy (`xdist.C`).
+   - Not protons: a per-run proton veto (x<0.7) removes 0.9 % of early tracks and changes nothing (`pveto.C`),
+     although proton leakage into the gate IS large at pattern level in runs 14-18 (31-46 %, `pidloss2.C`) -- the fit/vz/IC
+     cuts remove it.
+   - Not 15C(d,t)14C: recomputed as tritons it falls at Ex(14C) −5..+1, no peaks (`dthyp.C`).
+   - Not beam rate: corr with IC rate −0.70 vs gain factor −0.88; runs 26-86 same rate, different excess (`rate_vs_cont.txt`).
+   - In θcm 10-35 the early deficit (−1700) and excess (+1680) balance per beam — but they are different particles/kinematics
+     (1 is a gate loss near 90°, 2 is extra tracks at 40-60°), so treat the balance as coincidental until shown otherwise.
+
+**Practical:** the peaks over the continuum are stable per beam (section above); the late runs 99-133 have the lowest
+continuum and full PID efficiency (gate pass 0.91). Restricting the (d,d') resonance analysis to runs ≥ 49 (gate pass ≥ 0.9)
+removes effect 1; effect 2 still differs x2 between 49-87 and 99-133.
