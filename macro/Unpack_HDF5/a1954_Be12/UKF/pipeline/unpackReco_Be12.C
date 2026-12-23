@@ -32,7 +32,9 @@ void unpackReco_Be12(TString fileName = "run_0142", Long64_t nEvents = 0, Bool_t
                      TString hdJoin = "mover",
                      // HDBSCAN allow_single_cluster (class default true). false recovers the tritons that true merges
                      // with the rest of the event (2026-12-22: 241 of 322 lost 12Be(p,t) events). sklearn/Spyral: false.
-                     Bool_t hdSingle = kTRUE)
+                     Bool_t hdSingle = kTRUE,
+                     // with hdSingle false: retry with it on when no cluster is found (12Be(p,t) baseline since 2026-12-23)
+                     Bool_t hdFallback = kFALSE)
 {
    gSystem->Load("libAtReconstruction.so");
    gSystem->Load("libAtTools.so");
@@ -130,8 +132,9 @@ void unpackReco_Be12(TString fileName = "run_0142", Long64_t nEvents = 0, Bool_t
       p->SetMotionGapTol(40);
       p->SetMotionAngleTol(35);
       p->SetAllowSingleCluster(hdSingle);
+      p->SetSingleClusterFallback(hdFallback);
       praAlgo = std::move(p);
-      std::cout << "PRA   : AtTrackFinderHDBSCAN join " << hdJoin << " single " << hdSingle << std::endl;
+      std::cout << "PRA   : AtTrackFinderHDBSCAN join " << hdJoin << " single " << hdSingle << " fallback " << hdFallback << std::endl;
    } else {
       auto p = std::make_unique<AtPATTERN::AtTrackFinderTC>();
       p->SetClusterRadius(15.0);

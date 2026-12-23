@@ -120,3 +120,19 @@ the 322 lost events. SetAllowSingleCluster(false): lost events recovered 20 -> 8
 New last argument `hdSingle` in unpackReco_Be12.C and run_reco_Be12pt.C (default kTRUE = old behaviour).
 Full re-production + simulation with it off: `single_off/prod_s1.sh`, `chain_s1.sh`, `sim_s1.sh` (launched 2026-12-22 10:01).
 Trap: build/include/AtPRA.h is stale. Compiled (ACLiC) macros must put the source include dirs first, interpreted macros are fine.
+
+## NEW BASELINE: single cluster off + fallback (adopted 2026-12-23, `fallback/`)
+Data: `~/a1954_Be12_reco_s1` (single cluster off). Simulation: `~/a1954_Be12_sim_fb`. Fits and angular: `~/a1954_Be12_reco_fb`.
+Single cluster off alone keeps 564 of the 566 old in-cut tritons and adds 138, but in the simulation a lone triton is left unclustered
+(finder efficiency 16-24 % lower), which inflated the yields. Fallback: when it finds no cluster at all, cluster again with it on.
+`AtTrackFinderHDBSCAN::SetSingleClusterFallback(true)`, default off. Last argument `hdFallback` of unpackReco_Be12.C and run_reco_Be12pt.C.
+New productions: `hdSingle` kFALSE and `hdFallback` kTRUE. The data were not re-reconstructed: no old triton lies in an event without a cluster.
+sim_fb was made with `fbreco.C`, which re-runs the finder on the sim_int hits (closure: single on reproduces sim_int within 3 tritons in 1500).
+`fbcheck.C`: the framework option gives the same tracks as the tested rule in 7201 of 7201 events. Single on/off output is unchanged.
+
+Fit (theta 10-42, KE 10-30, 601 counts), reactions, old baseline in brackets: g.s. 252(44) [239(43)], 3.37 220(39) [220(38)],
+~6 1203(117) [1063(94)], 7.5 407(200) at 7.76 MeV, q 43.7 [347(143)], 9.5 197(90) at 9.76(16) MeV, q 7.2 [160(60)].
+9.5 significance: 8 of 600 toys, 2.2 sigma [2.6]. It is a hint only (q 1.1 at KE > 16).
+Angular, chi2 / dof: g.s. L = 0 1.8 / 5, 3.37 2+ 5.1 / 6, 7.5: 3- 14.8 / 7, 2+ 29.6 / 7, isotropic 5.3 / 7.
+Open: simulated events are much emptier than the data, so losses in crowded events are not in the acceptance (embedding needed).
+Trap: `entry` in the dm.C ntuples is the index in the gated file, not the raw event number. Match productions with `evmap.C`.

@@ -1,0 +1,5 @@
+void spec3(){ gStyle->SetOptStat(0); TString A="/home/yassid/a1954_Be12_reco_"; TString F[]={A+"int/ana/csv/data_v2sim.csv",A+"fb/ana/csv/data_fb.csv",A+"int/ana/csv/data_spyok.csv"}; const char*N[]={"previous","new (single OFF + fallback)","Spyral (no railed vertex)"}; int C[]={kBlack,kRed+1,kBlue+1};
+ auto*c=new TCanvas("c","",1200,750); gPad->SetLeftMargin(.09); gPad->SetRightMargin(.03); auto*l=new TLegend(.12,.68,.5,.88); l->SetBorderSize(0); TH1F*h[3]; double mx=0;
+ for(int k=0;k<3;++k){h[k]=new TH1F(Form("h%d",k),"^{12}Be(p,t)^{10}Be, #theta 10-42#circ, KE_{t} 10-30 MeV;E_{x} (MeV);counts / 0.25 MeV",56,-2,12); std::ifstream f(F[k]); std::string s; std::getline(f,s); double x,t,e; int n=0; while(std::getline(f,s)){if(sscanf(s.c_str(),"%lf,%lf,%lf",&x,&t,&e)!=3)continue; if(t>10&&t<42&&e>10&&e<30){h[k]->Fill(x); n+=x>-2&&x<12;}}
+  h[k]->SetLineColor(C[k]);h[k]->SetLineWidth(3); if(k==2)h[k]->SetLineStyle(2); mx=std::max(mx,h[k]->GetMaximum()); l->AddEntry(h[k],Form("%s: %d counts",N[k],n),"l"); printf("%s %d\n",N[k],n);}
+ h[0]->SetMaximum(1.15*mx); for(int k=0;k<3;++k)h[k]->Draw(k?"hist same":"hist"); l->Draw(); c->SaveAs("spec3.png");}

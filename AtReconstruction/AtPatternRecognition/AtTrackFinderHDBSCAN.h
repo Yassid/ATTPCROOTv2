@@ -35,6 +35,7 @@ private:
    int fMinSizeLowerCutoff{10};
    double fClusterSelectionEpsilon{10.0}; ///< don't split clusters separated by < this (mm). Big over-seg lever.
    bool fAllowSingleCluster{true};
+   bool fSingleClusterFallback{false}; ///< with fAllowSingleCluster off: retry with it on if no cluster is found
 
    // --- post-HDBSCAN joining (Spyral a1975: overlap join, ratio 0.25, min_size_join 15) ---
    std::string fJoinMethod{"overlap"}; ///< "overlap" | "continuity" | "none"
@@ -62,6 +63,9 @@ public:
    void SetMinSizeLowerCutoff(int n) { fMinSizeLowerCutoff = n; }
    void SetClusterSelectionEpsilon(double e) { fClusterSelectionEpsilon = e; }
    void SetAllowSingleCluster(bool v) { fAllowSingleCluster = v; }
+   /// Only acts with SetAllowSingleCluster(false): an event in which that finds no cluster at all is clustered again with a
+   /// single cluster allowed. Off alone separates a track from the rest of the event but leaves a lone track unclustered.
+   void SetSingleClusterFallback(bool v) { fSingleClusterFallback = v; }
    void SetJoinMethod(const std::string &m) { fJoinMethod = m; }
    void SetCircleOverlapRatio(double r) { fCircleOverlapRatio = r; }
    void SetMinClusterSizeJoin(int n) { fMinClusterSizeJoin = n; }
@@ -73,7 +77,7 @@ public:
    void SetOutlierScaleFactor(double s) { fOutlierScaleFactor = s; } // <=0 disables LOF cleaning
    void SetOutlierThreshold(double t) { fOutlierThreshold = t; }
 
-   ClassDefOverride(AtTrackFinderHDBSCAN, 1);
+   ClassDefOverride(AtTrackFinderHDBSCAN, 2);
 };
 
 } // namespace AtPATTERN

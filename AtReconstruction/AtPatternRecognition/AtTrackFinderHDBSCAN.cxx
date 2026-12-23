@@ -569,6 +569,9 @@ std::unique_ptr<AtPatternEvent> AtPATTERN::AtTrackFinderHDBSCAN::FindTracks(AtEv
                 ? fMinClusterSize
                 : std::max(fMinSizeLowerCutoff, (int)(fMinSizeScaleFactor * nHits));
    std::vector<int> labels = runHDBSCAN(pts, mcs, fMinSamples, fAllowSingleCluster, fClusterSelectionEpsilon);
+   if (!fAllowSingleCluster && fSingleClusterFallback &&
+       std::none_of(labels.begin(), labels.end(), [](int label) { return label >= 0; }))
+      labels = runHDBSCAN(pts, mcs, fMinSamples, true, fClusterSelectionEpsilon);
 
    std::map<int, std::vector<int>> byLabel;
    for (int i = 0; i < nHits; ++i)

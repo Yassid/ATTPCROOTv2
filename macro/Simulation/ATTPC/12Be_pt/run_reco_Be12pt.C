@@ -43,7 +43,10 @@ void run_reco_Be12pt(TString mcFile = "./data/attpcsim.root", TString outputFile
                   Double_t fitChi2 = 0, Double_t relErr = 0.1,
                   // HDBSCAN allow_single_cluster: kTRUE was the class default and merged the triton with the rest of
                   // the event in 241/322 lost 12Be(p,t) events (2026-12-22). sklearn and Spyral use false.
-                  Bool_t hdSingle = kTRUE)
+                  Bool_t hdSingle = kTRUE,
+                  // with hdSingle false: retry with it on when no cluster is found. Needed in the simulation, where the
+                  // triton is often alone (12Be(p,t) baseline since 2026-12-23)
+                  Bool_t hdFallback = kFALSE)
 {
    TString scriptfile = "Lookup20150611.xml";
    TString dir = getenv("VMCWORKDIR");
@@ -140,8 +143,9 @@ void run_reco_Be12pt(TString mcFile = "./data/attpcsim.root", TString outputFile
       hdb->SetMotionGapTol(40);
       hdb->SetMotionAngleTol(35);
       hdb->SetAllowSingleCluster(hdSingle);
+      hdb->SetSingleClusterFallback(hdFallback);
       pra = std::move(hdb);
-      std::cout << "PRA   : AtTrackFinderHDBSCAN mover (mcs " << hdMcs << ", ms " << hdMs << ", single " << hdSingle << ")" << std::endl;
+      std::cout << "PRA   : AtTrackFinderHDBSCAN mover (mcs " << hdMcs << ", ms " << hdMs << ", single " << hdSingle << ", fallback " << hdFallback << ")" << std::endl;
    }
 
    AtPRAtask *praTask = new AtPRAtask(std::move(pra));
