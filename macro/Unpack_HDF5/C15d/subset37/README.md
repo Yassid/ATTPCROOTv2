@@ -1,5 +1,10 @@
 # 15C(d,d') angular distributions on runs 37–133 (2026-12-23)
 
+> **⚠ Later the same day (`../trig/README.md`): the mesh-trigger efficiency is low and run-dependent for the excited
+> states in these runs (direct ε ≈ 0.2–0.4 in the P1/P2 windows, ±40 %; g.s. 0.95 at 15–25°, 0.74 at 10–15°).
+> The P1/P2 values below are NOT trigger-corrected and are biased low by a large factor. Not cross sections yet.
+> Track/fit efficiency from the simulation: `../simfit/README.md`.**
+
 **Why a subset.** In runs 13–36 the deuteron gate loses 10–64 % of the slow deuterons (the gain match fails at low Brho,
 `../contam/README.md`), with a Brho-dependent loss, and these runs carry most of the unexplained 40–60° lab excess.
 Runs ≥ 37 have a flat gate efficiency; beam-weighted 0.914. Runs 37–133 = 86 % of the beam, L = 705.3 mb⁻¹.
