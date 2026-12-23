@@ -34,3 +34,18 @@ Beyond 35° no bin converges cleanly (low statistics) – not quoted.
 `mksubset.C` → `~/Data/C15d_contam/dd_runs37_133.root`; `run_angsub.sh` (backs up and restores the user's
 `~/Data/C15d_statefit/dd_cmbins.root`, md5 checked: RESTORED_OK) → `angsub_37_133.txt`, `angsub_49_133.txt`,
 `angsub_all_noerr.txt` (all runs, first run, no errors); `angxs.py <tag>` → `angxs_<tag>.txt/.png`.
+
+## Fully corrected g.s. and 5/2+ (added later 2026-12-23; `angxs_corr.py` → `angxs_corr_37_133.txt`)
+Fit yield / (L × ε_gate 0.914 × ε_track (simulation, `../simfit`) × ε_trigger (direct, `../trig`)), mb/sr:
+
+| θ_cm | g.s. | 5/2+ (0.74) | ε_track | ε_trigger |
+|---|---|---|---|---|
+| 10–15 | 51 ± 6 | 1.55 ± 0.22 | 0.63 | 0.74 |
+| 15–20 | 53.7 ± 2.7 | 1.97 ± 0.18 | 0.99 | 0.95 |
+| 20–25 | 20.0 ± 1.4 | 0.67 ± 0.15 | 0.97 | 0.95 |
+| 25–30 | 2.56 ± 0.17 (trigger NOT measured) | – | 1.00 | – |
+| 30–35 | 0.154 ± 0.018 (trigger NOT measured) | – | 0.97 | – |
+
+Errors: stat ⊕ vz window ⊕ trigger (binomial) ⊕ track (|eff_reco − eff_true|). The 10–15° bin is ×2.15 in corrections
+(slow deuterons: KE cut and trigger) – treat as correction-dominated. At 25–30° the 3 downscaled g.s. events did NOT
+trigger (all in time, real signals): the trigger efficiency there is unknown and could be low.
