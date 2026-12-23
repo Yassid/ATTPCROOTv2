@@ -151,3 +151,20 @@ Limits: hits are combined after the pulse analysis, so pulse overlap is not simu
 The old finder loses more at high Ex in the data (old / new 0.67 at 10-12 MeV) than in the embedded events (about 0.8).
 Traps: Spyral drops about 16 hits of its triton. Left in the host they form a ghost track and halve the acceptance, so remove all hits
 within 10 mm. A lone triton is split in 31 % of the cases with single cluster off, but only in 1.5 % in real events.
+
+## Efficiency measured on data, Spyral tag and GENFIT probe (2026-12-23, `tagprobe/`)
+Probability that a Spyral triton (IC gate, no railed vertex, in cuts, >= 60 points) is fitted by the baseline chain:
+| Ex | tags | data | plain sim | embedded, our hosts | embedded, Spyral hosts |
+|---|---|---|---|---|---|
+| < 6.9 | 290 | 0.731(26) | 0.870 | 0.784 | 0.723 |
+| 7-8.3 | 115 | 0.530(47) | 0.865 | 0.821 | 0.736 |
+| 8.5-12.5 | 159 | 0.553(39) | 0.814 | 0.824 | 0.707 |
+Below 6.9 MeV the plain simulation is excluded and the embedded acceptance is confirmed within its systematic. Non-triton tags lower the data value.
+Above 7 MeV the data are lower. The finder loses only 3-7 %. The difference is tags outside the v2 PID gate (23-32 %, 7-12 % at low Ex), on both
+sides of it. They hardly show the ~6 MeV peak, which points to background in the Spyral sample, but a real gate loss is not excluded.
+dE/dx scale of the simulation agrees with data within 1-5 % for Brho 0.8-1.45. Embedding adds a low dE/dx tail (5-8 %) that data do not have (0.4 %).
+
+## 7.5 MeV angular distribution (2026-12-23, `embed/mix75.py`, `excess.py`)
+The 53-75 deg cm excess is a clean peak. Ratio of the 7.5 to the ~6 MeV window, 26-53 -> 53-75 deg: new 0.33 -> 0.69, old 0.33 -> 0.60, Spyral 0.33 -> 0.80.
+Goodness of fit from toys: 3- p = 0.02 (0.04-0.14 with other continua, below 0.01 with Spyral hosts and 9Be+n), 2+ 0 of 200, isotropic 0.4.
+A 3- plus 2+ mixture prefers pure 3-. DWBA is a guide only: 3- is favoured over 2+, not proven.

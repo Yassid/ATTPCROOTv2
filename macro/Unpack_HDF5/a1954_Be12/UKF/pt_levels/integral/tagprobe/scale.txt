@@ -1,0 +1,7 @@
+ratio to the triton line (percentiles 5 16 50 84 95). data = Spyral tritons with Ex<6.9, no GENFIT gate
+brho 0.80-0.90 gate left edge 0.85 | data n  49 [0.9  0.95 1.01 1.13 1.25] | sim n  723 [0.54 0.85 1.07 1.14 1.18] | sim below edge 0.16 | data/sim median 0.947 +- 0.019
+brho 0.90-1.00 gate left edge 0.85 | data n  71 [0.89 0.96 1.04 1.11 1.23] | sim n  923 [0.57 0.92 1.06 1.14 1.19] | sim below edge 0.12 | data/sim median 0.986 +- 0.015
+brho 1.00-1.10 gate left edge 0.89 | data n  38 [0.91 0.97 1.04 1.14 1.33] | sim n  910 [0.65 0.94 1.04 1.12 1.19] | sim below edge 0.13 | data/sim median 0.999 +- 0.027
+brho 1.10-1.20 gate left edge 0.93 | data n  41 [0.89 0.93 1.02 1.15 1.19] | sim n 1028 [0.68 0.95 1.05 1.11 1.16] | sim below edge 0.14 | data/sim median 0.971 +- 0.026
+brho 1.20-1.30 gate left edge 0.90 | data n  39 [0.88 0.96 1.02 1.15 1.21] | sim n 1090 [0.72 0.94 1.04 1.11 1.16] | sim below edge 0.12 | data/sim median 0.986 +- 0.023
+brho 1.30-1.45 gate left edge 0.89 | data n  23 [0.85 0.97 1.02 1.15 1.23] | sim n 1703 [0.83 0.93 1.03 1.11 1.17] | sim below edge 0.09 | data/sim median 0.989 +- 0.026

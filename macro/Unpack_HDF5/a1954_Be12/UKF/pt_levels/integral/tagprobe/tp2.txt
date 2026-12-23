@@ -1,0 +1,9 @@
+new finder: probability that a tagged triton is fitted (KE 10-30, theta 10-42, >= 60 hits)
+             tags  data          plain  ours   SpyralHosts
+Ex<4.3         92  0.717(0.047)  0.877  0.775  0.721
+~6            181  0.762(0.032)  0.859  0.826  0.715
+Ex<6.9        290  0.731(0.026)  0.870  0.784  0.723
+7-8.3         115  0.530(0.047)  0.865  0.821  0.736
+8.5-12.5      159  0.553(0.039)  0.814  0.824  0.707
+ATTPCROOT dE/dx ratio < 0.8, tagged tracks Ex<6.9:
+  data 1 of 272 = 0.004; sim plain .015, our hosts .050, Spyral hosts .080
