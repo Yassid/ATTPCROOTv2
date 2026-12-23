@@ -1,0 +1,7 @@
+TOYS BW 9.5: q_obs 8.1, 600 toys, 13 at or above, p 0.0217 +- 0.0060 = 2.0 sigma, min -0.02 max 13.1
+cal/2+.1.log MIX 2+           q  27.3 dof 7 share 1.00 | toys 100: median 6.0, 0 above -> p 0.000
+cal/2+.2.log MIX 2+           q  27.3 dof 7 share 1.00 | toys 100: median 6.6, 0 above -> p 0.000
+cal/3-.1.log MIX 3-           q  14.2 dof 7 share 1.00 | toys 100: median 6.8, 4 above -> p 0.040
+cal/3-.2.log MIX 3-           q  14.2 dof 7 share 1.00 | toys 100: median 6.3, 3 above -> p 0.030
+cal/iso.1.log MIX iso          q   6.1 dof 7 share 1.00 | toys 100: median 5.9, 47 above -> p 0.470
+cal/iso.2.log MIX iso          q   6.1 dof 7 share 1.00 | toys 100: median 6.4, 55 above -> p 0.550

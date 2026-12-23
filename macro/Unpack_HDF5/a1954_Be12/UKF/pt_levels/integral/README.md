@@ -221,3 +221,5 @@ The 7.5 and 9.5 templates of each angle bin use the line shapes of the global fi
 | 9.5 2+ | 9.7 / 7 | 9.1 | 7.3 | 8.0 |
 The points move by much less than their errors, so the conclusions stay: g.s. L = 0, 3.37 2+, 7.5 prefers 3- to 2+ but the 53-75 deg excess remains.
 The 9.5 yield sits mostly below 26 deg cm (148 and 78 per sr), where the acceptance is smallest.
+Toys with the Breit-Wigner fit (`bw/angular/toys_summary.txt`): 9.5 MeV 13 of 600 at or above q = 8.1, p = 0.022(6), 2.0 sigma.
+7.5 MeV shapes, 200 toys each (9Be+n continuum): 3- p = 0.035, 2+ 0 of 200, isotropic p = 0.51.
