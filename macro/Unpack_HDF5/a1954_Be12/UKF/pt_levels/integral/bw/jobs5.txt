@@ -1,0 +1,15 @@
+R_known emb --prof
+R_free emb --w95 free --scan
+R_nobw emb --nobw --prof
+R_d02 emb --d 0.2 --prof
+R_dbl emb --dbl --d 0.2
+R_w291 emb --w95 0.291
+R_l0 emb --l95 0 --fa 0
+R_l2 emb --l95 2 --fa 0
+R_a emb --fa 0.9
+R_l75 emb --l75 2 --w75 0.0157
+R_embB embB --prof
+R_16 emb --klo 16
+R_fix956 emb --fix95 9.56 --d 0.2
+R_x emb --extra 10.15,11.76 --wx 0.25 --d 0.2
+R_loose v3l

@@ -191,3 +191,20 @@ The 12Be IC peak is stable at 655-660 (run 212: 643). Runs 170-176 have only 0.6
 Runs 162-169: 105 triton-gate tracks, 154 expected from the other runs. Global probability 0.8 %, no cause found, runs kept.
 Fate of 641 Spyral tritons in our chain: found 63 %, finder 5 %, PID estimate 1 %, outside v2 21 %, bad fit 4 %, other KE or angle 6 %.
 Spyral z is 59 mm smaller than GENFIT vz - 116.1 for the same tritons. Its fit cannot go below z = 0, where 22 % of its tritons are stuck.
+
+## GLOBAL FIT, Breit-Wigner and penetrability (ADOPTED 2026-12-24, `bw/gfit6.py`)
+Unbound states: Gamma(E) = Gn Pn,l(E) / Pn,l(E0) + Ga Pa,l(E) / Pa,l(E0), Breit-Wigner times the triton cm momentum, folded with the simulated
+response interpolated between generated energies. `pen.py`: 9Be+n and 6He+a (Coulomb), channel radius 1.4 (A1^1/3 + A2^1/3) fm, checked against the
+analytic neutron formulas and the Wronskian. Widths fixed: 7.5 6.3 keV (l = 1), 9.5 141 keV with 23 keV alpha (n l = 1, a l = 2), TUNL 2004.
+| reactions | previous fit | this fit |
+|---|---|---|
+| g.s. | 288(50) | 288 +51 -47 |
+| 3.37 | 239(42) | 238 +44 -39 |
+| ~6 | 1275(125) | 1274 +104 -92 |
+| 7.5 | 440(211) | 449 +102 -94 |
+| 9.5 | 197(88) | 235 +123 -93 |
+Errors are now profile-likelihood intervals (`--prof`). The Hessian error of 7.5 was inflated by the nearly degenerate 9Be+n and 6He+a continua.
+Closure with zero widths (`--nobw`): agrees with the previous fit, 9.5 215 against 197 because of the interpolated response.
+q of 9.5 MeV is 8.1 (was 8.2). The width of the 9.5 is not constrained between 0 and 1.5 MeV while its yield moves from 212 to 663, so it stays fixed.
+l value, decay channel, 7.371 + 7.542 as a doublet and a 0.2 MeV energy offset move the yields by less than 10 %.
+Adding 10.15 and 11.76 MeV gives q = 7.3 for 4 parameters, takes the whole continuum and rails the 9.5 position, so they are not included.
