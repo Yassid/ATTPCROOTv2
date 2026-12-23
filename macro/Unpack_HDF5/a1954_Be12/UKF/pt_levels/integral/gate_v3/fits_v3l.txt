@@ -1,0 +1,53 @@
+REGATE v3l DONE 23:32 data 63/63 emb 23 embB 23
+4266
+v2    in cuts 702 g.s. 40 3.37 42 ~6 203 7.5 84 9.5 61 10.2-12 69
+v3l   in cuts 782 g.s. 43 3.37 46 ~6 212 7.5 89 9.5 71 10.2-12 91
+templates v3l 17
+templates v3lB 17
+## v3lB_th10.log
+=== v3lB th>10 KE 10-30 Ex -2..12: 668 counts, deviance 68.0/70 bins; extra sigma 0.32(0.04), gs/3.37 shift -0.07(0.05)
+  gs      reactions    333(  56)  counts   47.1( 7.9)
+  3.37    reactions    265(  46)  counts   44.5( 7.7)
+  6.0     reactions   1498( 155)  counts  240.0(24.9) Ex 6.39(0.05)
+  7.5     reactions    524( 274)  counts   96.2(50.2) Ex 7.77(0.11)
+  9.5     reactions    277( 121)  counts   48.4(21.1) Ex 9.73(0.17)
+  without 7.5: q = 42.0 (2 params)
+  without 9.5: q = 7.5 (2 params)
+## v3l_16.log
+=== v3l th>10 KE 16-30 Ex -2..12: 393 counts, deviance 56.4/70 bins; extra sigma 0.39(0.07), gs/3.37 shift -0.15(0.08)
+  gs      reactions    249(  55)  counts   26.6( 5.9)
+  3.37    reactions    181(  48)  counts   22.1( 5.9)
+  6.0     reactions    822( 194)  counts  101.3(23.9) Ex 6.38(0.11)
+  7.5     reactions    469( 471)  counts   69.1(69.3) Ex 7.75(0.18)
+  9.5     reactions    207( 142)  counts   29.8(20.4) Ex 9.67(0.27)
+  without 7.5: q = 24.9 (2 params)
+  without 9.5: q = 2.9 (2 params)
+## v3l_bg.log
+=== v3l th>10 KE 10-30 Ex -2..12: 668 counts, deviance 68.1/70 bins; extra sigma 0.33(0.04), gs/3.37 shift -0.07(0.05)
+  gs      reactions    307(  52)  counts   46.8( 7.8)
+  3.37    reactions    260(  44)  counts   45.1( 7.7)
+  6.0     reactions   1334( 133)  counts  240.6(24.0) Ex 6.39(0.05)
+  7.5     reactions    483( 232)  counts   96.2(46.2) Ex 7.79(0.11)
+  9.5     reactions    256( 106)  counts   48.3(20.0) Ex 9.75(0.16)
+  without 7.5: q = 36.3 (2 params)
+  without 9.5: q = 9.2 (2 params)
+## v3l_fix956.log
+=== v3l th>10 KE 10-30 Ex -2..12: 668 counts, deviance 69.7/70 bins; extra sigma 0.33(0.03), gs/3.37 shift -0.07(0.05)
+  gs      reactions    309(  52)  counts   47.0( 7.8)
+  3.37    reactions    261(  44)  counts   45.2( 7.6)
+  6.0     reactions   1338( 137)  counts  241.3(24.7) Ex 6.39(0.05)
+  7.5     reactions    496( 242)  counts   99.0(48.3) Ex 7.79(0.12)
+  9.5     reactions    274( 125)  counts   51.8(23.6) Ex 9.56(0.19)
+  without 7.5: q = 42.1 (2 params)
+  without 9.5: q = 7.0 (2 params)
+## v3l_th10.log
+=== v3l th>10 KE 10-30 Ex -2..12: 668 counts, deviance 68.1/70 bins; extra sigma 0.33(0.04), gs/3.37 shift -0.07(0.05)
+  gs      reactions    307(  52)  counts   46.8( 7.8)
+  3.37    reactions    261(  44)  counts   45.1( 7.7)
+  6.0     reactions   1334( 133)  counts  240.6(24.0) Ex 6.39(0.05)
+  7.5     reactions    482( 231)  counts   96.2(46.1) Ex 7.79(0.11)
+  9.5     reactions    257( 106)  counts   48.5(20.1) Ex 9.74(0.16)
+  without 7.5: q = 43.7 (2 params)
+  without 9.5: q = 8.6 (2 params)
+TOYS v3l: q_obs 8.6, 600 toys, 8 at or above -> p = 0.0133 +- 0.0047 = 2.2 sigma
+FITS v3l DONE 23:55

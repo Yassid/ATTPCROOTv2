@@ -1,0 +1,5 @@
+import warnings; warnings.filterwarnings('ignore')
+exec(open('fate.py').read().split("for l,a,b in")[0]); K=np.array(K); X=F[:,2]; print('Spyral tags',len(K))
+for l,m in (('all',X>-99),('Ex<6.9',(X>-1)&(X<6.9)),('Ex 7-12.5',(X>7)&(X<12.5)),('z<200',F[:,5]<200),('z>=200',F[:,5]>=200)): print(f'{l:10s} {m.sum():4d} '+' | '.join(f'{o} {(K[m]==o).sum()} ({100*(K[m]==o).mean():.0f}%)' for o in O))
+d=np.loadtxt('/home/yassid/a1954_Be12_reco_s1/ana/v2chk.txt'); g=d[d[:,3]==1]; c=(g[:,4]>0)&(g[:,4]<1000)&(g[:,7]>0); print('GENFIT rows',len(g),'converged',c.sum(),'chi2<=5',(c&(g[:,6]<=5)).sum())
+i=(g[:,4]>10)&(g[:,4]<30)&(g[:,5]>10)&(g[:,5]<42)&(g[:,8]>=116.1); print('within KE/theta/z cuts: converged',(c&i).sum(),'chi2<=5',(c&i&(g[:,6]<=5)).sum())

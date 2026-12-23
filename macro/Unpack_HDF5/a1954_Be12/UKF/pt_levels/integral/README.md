@@ -168,3 +168,26 @@ dE/dx scale of the simulation agrees with data within 1-5 % for Brho 0.8-1.45. E
 The 53-75 deg cm excess is a clean peak. Ratio of the 7.5 to the ~6 MeV window, 26-53 -> 53-75 deg: new 0.33 -> 0.69, old 0.33 -> 0.60, Spyral 0.33 -> 0.80.
 Goodness of fit from toys: 3- p = 0.02 (0.04-0.14 with other continua, below 0.01 with Spyral hosts and 9Be+n), 2+ 0 of 200, isotropic 0.4.
 A 3- plus 2+ mixture prefers pure 3-. DWBA is a guide only: 3- is favoured over 2+, not proven.
+
+## Triton gate test, v2 KEPT (2026-12-23, `gate_v3/`)
+The deuteron and triton bands cross at 0.93-0.97 of the triton line (Brho 0.9-1.5), so the v2 left edge (about 0.89) is already on the deuteron side.
+Two gates that differ from v2 only on the left edge (Brho 1.0-1.55) were run through data, embedding and fits:
+v3s = 0.90 (smooth version of v2), v3l = 0.86 (loose).
+| reactions | v2 (adopted) | v3s | v3l | v3l - v2 |
+|---|---|---|---|---|
+| g.s. | 288(50) | 302(51) | 307(52) | +7 % |
+| 3.37 | 239(42) | 236(42) | 261(44) | +9 % |
+| ~6 | 1275(125) | 1293(129) | 1334(133) | +5 % |
+| 7.5 | 440(211) | 437(222) | 482(231) | +10 % |
+| 9.5 | 197(88) | 206(92) | 257(106) | +30 % |
+| counts in fit | 601 | 618 | 668 | +11 % |
+| 9.5 toys, 600 each | 9, 2.2 sigma | 8, 2.2 sigma | 8, 2.2 sigma | |
+The loose gate adds 11 % counts where the simulation predicts about 2 % more tritons, so most of the added tracks are probably deuterons.
+Use v3l - v2 as the gate systematic. Run: `regate_v3.sh <gate> <tag>`, then `fits_v3.sh <tag>`.
+
+## PID stability and losses per stage (2026-12-23, `runpid/`)
+sqrt(dE/dx) falls smoothly by 2.5-4 % from run 142 to 224. Correcting it changes the v2 content from 1256 to 1255 tracks, so no correction is applied.
+The 12Be IC peak is stable at 655-660 (run 212: 643). Runs 170-176 have only 0.6-0.9 % of the tracks in the 12Be IC window (beam).
+Runs 162-169: 105 triton-gate tracks, 154 expected from the other runs. Global probability 0.8 %, no cause found, runs kept.
+Fate of 641 Spyral tritons in our chain: found 63 %, finder 5 %, PID estimate 1 %, outside v2 21 %, bad fit 4 %, other KE or angle 6 %.
+Spyral z is 59 mm smaller than GENFIT vz - 116.1 for the same tritons. Its fit cannot go below z = 0, where 22 % of its tritons are stuck.
