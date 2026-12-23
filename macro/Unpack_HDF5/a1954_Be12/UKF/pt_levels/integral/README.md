@@ -208,3 +208,16 @@ Closure with zero widths (`--nobw`): agrees with the previous fit, 9.5 215 again
 q of 9.5 MeV is 8.1 (was 8.2). The width of the 9.5 is not constrained between 0 and 1.5 MeV while its yield moves from 212 to 663, so it stays fixed.
 l value, decay channel, 7.371 + 7.542 as a doublet and a 0.2 MeV energy offset move the yields by less than 10 %.
 Adding 10.15 and 11.76 MeV gives q = 7.3 for 4 parameters, takes the whole continuum and rails the 9.5 position, so they are not included.
+
+## Angular distributions with the Breit-Wigner fit (2026-12-24, `bw/angular/angfit_bw.py`)
+The 7.5 and 9.5 templates of each angle bin use the line shapes of the global fit. Everything else is unchanged.
+| chi2-like / dof | before | BW, 9Be+n | BW, 3 continua | BW, Spyral hosts, 9Be+n |
+|---|---|---|---|---|
+| g.s. L = 0 | 0.9 / 5 | 1.0 | 0.9 | 1.1 |
+| 3.37 2+ | 3.9 / 5 | 3.9 | 3.9 | 3.1 |
+| 7.5 3- | 14.8 / 7 | 14.2 | 9.7 | 17.2 |
+| 7.5 2+ | 27.4 / 7 | 27.3 | 23.7 | 29.4 |
+| 7.5 isotropic | 7.0 / 7 | 6.1 | 4.3 | 8.1 |
+| 9.5 2+ | 9.7 / 7 | 9.1 | 7.3 | 8.0 |
+The points move by much less than their errors, so the conclusions stay: g.s. L = 0, 3.37 2+, 7.5 prefers 3- to 2+ but the 53-75 deg excess remains.
+The 9.5 yield sits mostly below 26 deg cm (148 and 78 per sr), where the acceptance is smallest.
