@@ -307,3 +307,7 @@ Trigger efficiency per state: g.s. 0.24, 3.37 0.23, 6 MeV group 0.23, 7.5 0.195,
 Integrated over 26-75 deg cm, in mb, statistical errors: g.s. 2.40 (-0.43 +0.66), 3.37 2.56 (-0.48 +0.58), 6 MeV group 12.0 (-1.0 +1.1),
 7.5 4.4 (-0.9 +1.1), 9.5 1.3 (-0.6 +1.1). The common scale uncertainty is about 40 % (trigger efficiency 25 %, luminosity check with the elastic 30 %).
 The drawn curves are the existing DWBA fits. Those of 7.5 and 9.5 included the points below 26 deg without the trigger correction there.
+
+### Down to 10 deg (`mb10.py`, `efff.py`, supersedes the values below 26 deg above)
+Forward simulation with saturation. Trigger efficiency at 20-26 deg: 6 MeV group 0.24, 7.5 0.21, 9.5 0.13. At 12-20 deg: 7.5 0.055, 9.5 0.016. At 10-15 deg (KE > 6): 3.37 0.03, 6 MeV group 0.008.
+Where it is below 0.10 the point is given as a lower limit that uses the plateau efficiency. The pulse model is not tested there. The 10-15 deg points now include the vertex factor (1.20 and 1.25).
