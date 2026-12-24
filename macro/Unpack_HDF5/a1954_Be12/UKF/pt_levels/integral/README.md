@@ -223,3 +223,15 @@ The points move by much less than their errors, so the conclusions stay: g.s. L 
 The 9.5 yield sits mostly below 26 deg cm (148 and 78 per sr), where the acceptance is smallest.
 Toys with the Breit-Wigner fit (`bw/angular/toys_summary.txt`): 9.5 MeV 13 of 600 at or above q = 8.1, p = 0.022(6), 2.0 sigma.
 7.5 MeV shapes, 200 toys each (9Be+n continuum): 3- p = 0.035, 2+ 0 of 200, isotropic p = 0.51.
+
+## The 7.5 MeV excess at 53-75 deg cm (2026-12-24, `exc75/`)
+Fitted 7.5 counts at 53-75 deg: 34. Best 3- curve 16, best 2+ curve 5. The excess over 3- is about 18(8) counts, about 2 sigma, and the full 3- fit has p = 0.035.
+Compared with the ~6 MeV window, the ratio (53-75) / (26-53) is 2.1(6) in GENFIT and 2.2(6) in Spyral. An isotropic state would give 1.3-1.5
+from acceptance alone, so without a DWBA curve there is no significant excess.
+Checked and not the cause:
+- deuterons: 12Be(p,d)11Be taken as tritons crosses 7-8.4 MeV at 55-70 deg, but the ratio stays at 2.0 for any cut away from the deuteron band
+- other channels: (p,p) and (p,a) loci do not cross this region
+- Ex stays constant versus KE, vertex and lab angle. PID, multiplicity, points and runs are like the ~6 MeV events
+- DWBA: 11 optical-potential, form-factor and coupling variants of 3- give 13.8-15.0 / 7
+Partly open: P(Spyral triton fitted) for Ex 7-8.3 is 0.44(10) at 26-39 deg against 0.76 simulated, but close to the simulation below 6.9 MeV.
+Using these factors gives 11.6-12.1 / 7 for 3- (14.2 without) and 25.5-26.8 for 2+.
