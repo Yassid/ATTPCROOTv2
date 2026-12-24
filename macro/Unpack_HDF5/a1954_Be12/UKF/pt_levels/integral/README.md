@@ -259,6 +259,8 @@ It is an open marker and does not enter the curve fits. Yield per sr, statistica
 The ~6 extra point overlaps in angle with the adopted 12-20 deg point (145, 95-208). The adopted cuts keep no ~6 counts below 15 deg.
 
 ## Absolute normalization (2026-12-24, `norm/`)
+**DO NOT USE the mb/sr table and figure of this section. They are too low by a large factor, see the next section.** The beam count and L are valid.
+
 L = 135.0 /mb from the DAQ scalers, 63 runs. The 12Be fraction comes from the downscaled IC triggers (coincidence bit 2 or 3), an unbiased beam sample,
 with the same IC condition as the data gate (500-800, one pulse). Live time and pile-up are therefore included.
 - 31761 gated 12Be in recorded beam triggers, times ic_sca / ic_ds per run (1081 on average) = 3.41e7 12Be. Runs 142, 143 have no scalers and use the average.
@@ -267,3 +269,16 @@ with the same IC condition as the data gate (500-800, one pulse). Live time and 
 - NOT included: mesh-trigger efficiency for tritons, and the finding efficiency (tag and probe 0.73 data, 0.78 simulation below 6.9 MeV, larger gap above 7 MeV).
   Both can only make the quoted cross sections too low. No (p,p) elastic cross-check has been done yet.
 Data / DWBA for a unit pair amplitude: g.s. 0.25, 3.37 0.25, 7.5 (3-) 0.34, 9.5 0.20 (p pair). These are not spectroscopic factors.
+
+## (p,p) elastic check: the mesh trigger loses most tritons (2026-12-24, `norm/elastic/`)
+1. Vertex cut. The data keep vz >= 116.1 mm, the simulated acceptance counted all vertices. With the cut in both, the DWBA scales go up by
+   14 % (g.s.), 16 % (3.37), 19 % (7.5, 3-), 29 % (7.5, 2+), 21 % (9.5). chi2: g.s. 0.9 / 5, 3.37 4.1 / 5, 7.5 3- 16.8 / 7, 2+ 28.2 / 7.
+   The adopted angular and global yields above do NOT have this correction yet.
+2. Mesh trigger. Beam-only downscaled triggers contain tracks the mesh did not fire on. Their recorded mesh pulse is always below about 500 ADC, the
+   threshold seen in the mesh triggers (`mesh.py`), so the loss is real. Efficiency for a 12Be beam = recorded / (recorded + 1081 x missed):
+   elastic protons 0.49 (0.42-0.55), 18 missed. Triton gate, KE 10-30: 0.14 (0.09-0.21), 6 missed.
+3. Elastic, 45 runs, not corrected for the trigger: 244 mb/sr at 28-32 deg against 217-307 for five global potentials, 70 against 92-134 at 36-40 deg.
+   Corrected by the average 0.49 it is above the potentials (about 1.6-2.3 at 28-32 deg), so the scale is not validated yet.
+4. The loss depends on the vertex position for protons. Any dependence on angle or energy for tritons would also change the angular distributions.
+5. Runs 142 and 212: the FRIB (IC) and GET event numbers are shifted by 10 and 6 events, so the IC gate is wrong there. To be fixed.
+Next: a mesh pulse model from the hits, calibrated on the recorded mesh traces, applied to the embedded simulation.

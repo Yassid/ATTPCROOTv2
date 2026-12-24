@@ -1,0 +1,1 @@
+source ~/fair_install/FairSoft/install/bin/thisroot.sh; source ~/fair_install/ATTPCROOTv2-OpenKF/build/config.sh >/dev/null 2>&1; cd ~/a1954_Be12_pp; for r in "$@"; do [ -e trg/$r.ok ] || { nice root -l -b -q "trk.C($r,\"trg/$r.txt\")" > trg/$r.log 2>&1; grep -q "TRK OK" trg/$r.log && touch trg/$r.ok; }; done
