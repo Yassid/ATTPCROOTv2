@@ -311,3 +311,8 @@ The drawn curves are the existing DWBA fits. Those of 7.5 and 9.5 included the p
 ### Down to 10 deg (`mb10.py`, `efff.py`, supersedes the values below 26 deg above)
 Forward simulation with saturation. Trigger efficiency at 20-26 deg: 6 MeV group 0.24, 7.5 0.21, 9.5 0.13. At 12-20 deg: 7.5 0.055, 9.5 0.016. At 10-15 deg (KE > 6): 3.37 0.03, 6 MeV group 0.008.
 Where it is below 0.10 the point is given as a lower limit that uses the plateau efficiency. The pulse model is not tested there. The 10-15 deg points now include the vertex factor (1.20 and 1.25).
+
+### DWBA for the 6 MeV group (`six.py`)
+Same FRESCO deck as the other states, for 5.958 2+, 5.960 1- and 6.179 0+. The 6.263 2- is not reachable with an S = 0 pair in one step. Scaled to the 7 points of 20-75 deg cm, not folded with the acceptance.
+Single shapes, chi2 for 6 dof: 2+ 16.8 (sd pair 21.4), 1- 25.6, 0+ 83.4 (sd pair 72.7). Non-negative sum: 10.6 for 4 dof, 2+ and 1- only, the 0+ goes to zero (sd pairs 12.1).
+This is a guide. It does not measure the share of each state.
