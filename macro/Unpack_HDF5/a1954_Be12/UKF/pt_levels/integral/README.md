@@ -248,3 +248,12 @@ embedded and gated like the baseline. Positions and extra width fixed to the ado
 - The 7.5 counts expected at 10-15 deg are 1.7 (3-) and 2.4 (2+), so this bin cannot separate them. chi2: 3- 14.6 / 9, 2+ 29.6 / 9.
 - 3.37 2+ goes from 3.9 / 5 to 16.0 / 9, g.s. L = 0 from 1.0 / 5 to 9.9 / 7. The added points scatter around the curves.
 - Spyral tritons below 15 deg cm are almost flat in Ex (`tagfwd.py`), so they do not test the efficiency there.
+
+## Final angular distributions (2026-12-24, `bw/angular/angdist_final.png`, `pang_final.C`)
+Adopted cuts unchanged (KE_t 10-30, theta_lab 10-42). The 10-15 deg cm point from KE_t > 6, theta_lab > 6 is added for 3.37 and ~6 only.
+It is an open marker and does not enter the curve fits. Yield per sr, statistical error, then range with other cuts and continua.
+| state | 10-15 deg cm | other cuts | adopted 2+ curve |
+|---|---|---|---|
+| 3.37 | 175 (89-276) | 94-197 | 92 |
+| ~6 | 199 (126-287) | 138-236 | |
+The ~6 extra point overlaps in angle with the adopted 12-20 deg point (145, 95-208). The adopted cuts keep no ~6 counts below 15 deg.
