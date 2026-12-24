@@ -271,6 +271,8 @@ with the same IC condition as the data gate (500-800, one pulse). Live time and 
 Data / DWBA for a unit pair amplitude: g.s. 0.25, 3.37 0.25, 7.5 (3-) 0.34, 9.5 0.20 (p pair). These are not spectroscopic factors.
 
 ## (p,p) elastic check: the mesh trigger loses most tritons (2026-12-24, `norm/elastic/`)
+**Efficiency numbers and the elastic conclusion of this section are superseded by the next section, "Mesh trigger threshold and efficiency".**
+
 1. Vertex cut. The data keep vz >= 116.1 mm, the simulated acceptance counted all vertices. With the cut in both, the DWBA scales go up by
    14 % (g.s.), 16 % (3.37), 19 % (7.5, 3-), 29 % (7.5, 2+), 21 % (9.5). chi2: g.s. 0.9 / 5, 3.37 4.1 / 5, 7.5 3- 16.8 / 7, 2+ 28.2 / 7.
    The adopted angular and global yields above do NOT have this correction yet.
@@ -282,3 +284,19 @@ Data / DWBA for a unit pair amplitude: g.s. 0.25, 3.37 0.25, 7.5 (3-) 0.34, 9.5 
 4. The loss depends on the vertex position for protons. Any dependence on angle or energy for tritons would also change the angular distributions.
 5. Runs 142 and 212: the FRIB (IC) and GET event numbers are shifted by 10 and 6 events, so the IC gate is wrong there. To be fixed.
 Next: a mesh pulse model from the hits, calibrated on the recorded mesh traces, applied to the embedded simulation.
+
+## Mesh trigger threshold and efficiency (2026-12-24, `norm/mesh/`)
+1. Threshold. The recorded mesh pulse has a sharp trigger edge. IC-triggered events give 50 % at 483 ADC, width 32, and 317 of 323 events fire above 550.
+   The edge of the mesh-triggered pulses, run by run, gives 494 ADC with a common width. It is constant over the 63 runs: slope -0.02 +- 0.03 ADC per run,
+   blocks of runs 491 to 497. Run 170 gave 462 in the first sample and 485 +- 6 in independent events, so it is a fluctuation.
+2. Triton efficiency. The mesh pulse is predicted from the pad charge and its arrival time (linear response learned from recorded waveforms), with scale and
+   spread fitted to recorded and missed tritons. Result for the adopted cuts: 0.22 to 0.24 with the threshold at 483 and 0.18 to 0.19 at 494, statistical
+   error about 0.05. It is flat within the errors from 26 to 75 deg cm and lower below 26 deg, where the simulated statistics are small.
+   Direct count: 5 missed tritons x 1081 against 1018 recorded, 0.16 (0.08-0.32 at 90 %). Total charge alone is not enough, it gave 0.45 to 0.48.
+3. Simulation. The digitization needs the GET saturation (3660 ADC above baseline) and a beam hole of 20 mm, otherwise the 10Be charge is about 2 times too high
+   at large angles. This was run as a separate copy (`run_reco_sat.C`, `sat.sh`). The adopted templates do not have it.
+4. Elastic without the mesh (`direct.py`). Beam and protons are both counted in the IC-triggered events, so the mesh and the downscale factor cancel.
+   24-40 deg cm: 21 protons, 297 (233-377) mb/sr, ratio to the median of five potentials 1.28 (1.00-1.62). 20-40 deg: 32 protons, ratio 1.44 (1.19-1.75).
+   The luminosity is supported at the level of about 30 %. The pulse-corrected elastic is 1.2 to 1.9 above the potentials at 24-40 deg and 4 to 5 above at 40-52 deg.
+5. Not done: mb/sr values for (p,t), saturated templates in the fits, IC and GET event shift of runs 142 and 212.
+   Recorded tritons with pulses near 1800 ADC (at least 10 %) are not reproduced by the simulation.
