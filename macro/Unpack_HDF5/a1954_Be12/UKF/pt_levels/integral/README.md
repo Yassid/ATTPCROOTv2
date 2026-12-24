@@ -298,5 +298,12 @@ Next: a mesh pulse model from the hits, calibrated on the recorded mesh traces, 
 4. Elastic without the mesh (`direct.py`). Beam and protons are both counted in the IC-triggered events, so the mesh and the downscale factor cancel.
    24-40 deg cm: 21 protons, 297 (233-377) mb/sr, ratio to the median of five potentials 1.28 (1.00-1.62). 20-40 deg: 32 protons, ratio 1.44 (1.19-1.75).
    The luminosity is supported at the level of about 30 %. The pulse-corrected elastic is 1.2 to 1.9 above the potentials at 24-40 deg and 4 to 5 above at 40-52 deg.
-5. Not done: mb/sr values for (p,t), saturated templates in the fits, IC and GET event shift of runs 142 and 212.
+5. Not done: saturated templates in the fits, IC and GET event shift of runs 142 and 212.
    Recorded tritons with pulses near 1800 ADC (at least 10 %) are not reproduced by the simulation.
+
+## (p,t) cross sections in mb/sr (2026-12-24, `norm/xsec/`)
+Vertex-corrected yields (`int_n`) divided by L = 135 /mb and the mesh trigger efficiency. No fit was redone. These replace the withdrawn mb/sr table.
+Trigger efficiency per state: g.s. 0.24, 3.37 0.23, 6 MeV group 0.23, 7.5 0.195, 9.5 0.175, flat above 26 deg cm. 20-26 deg uses 0.77 of it. 12-20 deg is not given.
+Integrated over 26-75 deg cm, in mb, statistical errors: g.s. 2.40 (-0.43 +0.66), 3.37 2.56 (-0.48 +0.58), 6 MeV group 12.0 (-1.0 +1.1),
+7.5 4.4 (-0.9 +1.1), 9.5 1.3 (-0.6 +1.1). The common scale uncertainty is about 40 % (trigger efficiency 25 %, luminosity check with the elastic 30 %).
+The drawn curves are the existing DWBA fits. Those of 7.5 and 9.5 included the points below 26 deg without the trigger correction there.
