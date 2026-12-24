@@ -257,3 +257,13 @@ It is an open marker and does not enter the curve fits. Yield per sr, statistica
 | 3.37 | 175 (89-276) | 94-197 | 92 |
 | ~6 | 199 (126-287) | 138-236 | |
 The ~6 extra point overlaps in angle with the adopted 12-20 deg point (145, 95-208). The adopted cuts keep no ~6 counts below 15 deg.
+
+## Absolute normalization (2026-12-24, `norm/`)
+L = 135.0 /mb from the DAQ scalers, 63 runs. The 12Be fraction comes from the downscaled IC triggers (coincidence bit 2 or 3), an unbiased beam sample,
+with the same IC condition as the data gate (500-800, one pulse). Live time and pile-up are therefore included.
+- 31761 gated 12Be in recorded beam triggers, times ic_sca / ic_ds per run (1081 on average) = 3.41e7 12Be. Runs 142, 143 have no scalers and use the average.
+- H2 at 600 torr, 293 K, 100 cm (the simulated vertex range): 3.955e21 H/cm2.
+- Scale uncertainty: if the hardware downscale is exactly 1000, L = 126 (-7 %). Pressure and temperature errors are not included.
+- NOT included: mesh-trigger efficiency for tritons, and the finding efficiency (tag and probe 0.73 data, 0.78 simulation below 6.9 MeV, larger gap above 7 MeV).
+  Both can only make the quoted cross sections too low. No (p,p) elastic cross-check has been done yet.
+Data / DWBA for a unit pair amplitude: g.s. 0.25, 3.37 0.25, 7.5 (3-) 0.34, 9.5 0.20 (p pair). These are not spectroscopic factors.
