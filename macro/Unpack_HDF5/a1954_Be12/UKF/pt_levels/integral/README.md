@@ -235,3 +235,16 @@ Checked and not the cause:
 - DWBA: 11 optical-potential, form-factor and coupling variants of 3- give 13.8-15.0 / 7
 Partly open: P(Spyral triton fitted) for Ex 7-8.3 is 0.44(10) at 26-39 deg against 0.76 simulated, but close to the simulation below 6.9 MeV.
 Using these factors gives 11.6-12.1 / 7 for 3- (14.2 without) and 25.5-26.8 for 2+.
+
+## Forward angles, theta_cm 5-20 deg (2026-12-24, `forward/`). TEST, NOT ADOPTED
+Cuts KE_t > 6 and theta_lab > 6 (adopted: 10 and 10). Dedicated simulation at theta_cm 2-26 deg, 17 Ex, about 780 reactions each (`fwd_sim.sh`),
+embedded and gated like the baseline. Positions and extra width fixed to the adopted fit.
+| theta_cm | g.s. | 3.37 | ~6 | 7.5 | 9.5 |
+|---|---|---|---|---|---|
+| 5-10 | no acceptance | 7.9 (+4.2 -3.5) | 12.2 (+5.2 -4.4) | 0 | 0.5 |
+| 10-15 | no acceptance | 9.2 (+5.3 -4.6) | 11.6 (+5.1 -4.3) | 0 (+1.5) | 0 (+5.2) |
+| 15-20 | 7.8 (+4.9 -4.2) | 3.8 (+3.9 -2.9) | 15.6 (+5.9 -5.9) | 0.8 (+3.8 -0.8) | 4.3 (+4.7 -4.1) |
+- 5-10 deg: no resolved peaks, the fit puts no background there, yields should be read as upper limits.
+- The 7.5 counts expected at 10-15 deg are 1.7 (3-) and 2.4 (2+), so this bin cannot separate them. chi2: 3- 14.6 / 9, 2+ 29.6 / 9.
+- 3.37 2+ goes from 3.9 / 5 to 16.0 / 9, g.s. L = 0 from 1.0 / 5 to 9.9 / 7. The added points scatter around the curves.
+- Spyral tritons below 15 deg cm are almost flat in Ex (`tagfwd.py`), so they do not test the efficiency there.
