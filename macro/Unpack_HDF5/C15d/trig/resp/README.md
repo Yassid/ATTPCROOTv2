@@ -34,10 +34,12 @@ for runs 14-19, 32-40, 60-70, 110-125) with a 15 % scatter. Per region (Ex windo
 ## 4. Validation
 (a) fired fraction of the downscaled events predicted vs observed, (b) corrected yield per beam flat over runs 37-60, 61-87,
 98-115, 116-133, after (c) a non-trigger reference.
-**(c) A second run-dependent loss, not the trigger:** g.s. yield per beam, runs 98-133 / 37-87: 1.00 at KE 1-2 MeV, 0.87-0.91
-at 2-3, 0.75 at 4-5, 0.57 at 5-7, 0.32 at 7-10. These g.s. pulses are ~2x the threshold, and 18/19 downscaled g.s. events at
-20-25 deg fired: fast, low-dE/dx deuterons are lost by the reconstruction / PID gate as the pad gain halves. It affects every
-(d,d') yield above KE 2 MeV in runs 37-133. The flatness test divides by this factor (g.s. KE bands, KE 1-5 only).
+**(c) A KE-dependent late-run loss:** g.s. yield per beam, runs 98-133 / 37-87: 1.00 at KE 1-2 MeV, 0.87-0.91 at 2-3, 0.75 at
+4-5, 0.57 at 5-7, 0.32 at 7-10. The flatness test divides by this factor (g.s. KE bands, KE 1-5 only).
+⚠ CORRECTED the same day (`../../recoloss/README.md`): it is NOT a gate or fit loss, and above ~5 MeV it IS the trigger
+(downscaled g.s. fire 1/10 at KE >= 4 against 97/107 below; direct count eps ~0.2 relative). At 2-4 MeV it is consistent
+with trigger. The reference therefore absorbs trigger losses: the flatness test is only a test RELATIVE to the g.s. at the
+same KE, and the g.s. rows at theta_cm >= 25 deg in section 5 (eps ~1) are WRONG — see `jfit_ke.txt`, `direct_ke.txt`.
 
 Results: `jfit_proto.txt` (approximate threshold), `jfit_raw.txt` (exact threshold). See the commit message / section 5.
 
@@ -47,7 +49,8 @@ selected events lie below their own threshold. Runs 22, 35, 39 have no raw mesh 
 
 | region | eps runs 37-87 / 98-133 | downscaled fired obs / pred | corrected yield flat, chi2/3 | verdict |
 |---|---|---|---|---|
-| g.s. 15-30 deg | 1.00 / 0.98-1.00 | 70 / 76.8 | 0.3-4.9 | pass |
+| g.s. 15-25 deg | 1.00 / 1.00 | 70 / 73.9 | 0.3-4.9 | pass (KE < 4) |
+| g.s. 25-35 deg | model 0.98-1.00 | 1 / 2.9 | - | WRONG: direct count eps ~0.2 at KE >= 5 |
 | g.s. 10-15 deg | 0.92 / 0.75 | 28 / 30.1 | 23.5 (late runs +10 %) | under-corrects late runs |
 | Ex 1-3.5, 10-30 deg | 0.45-0.99 / 0.25-0.96 | 4 / 4.5 | 1.0-3.6 | pass |
 | P1 (3.5-5.5), 10-30 deg | 0.56-0.91 / 0.22-0.63 | 1 / 2.0 | 0.1-3.4 | pass |
