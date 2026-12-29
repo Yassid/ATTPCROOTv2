@@ -12,7 +12,8 @@ T, W = 488.0, 10.5
 GREF = float(sys.argv[1]) if len(sys.argv) > 1 else 1.40
 X = np.load('joined.npy'); run, ev, ke, thl, thc, ex, vz, amp, w = [X[:, i] for i in range(9)]
 gr = np.load('gainrun.npy'); ok = np.isfinite(gr) & (w != 2); an = amp / gr
-ref = ok & (gr >= GREF)
+GMAX = float(sys.argv[2]) if len(sys.argv) > 2 else 9.0
+ref = ok & (gr >= GREF) & (gr < GMAX)
 KE = np.array([0.5, 0.85, 1.15, 1.5, 2.0, 3.0, 5.0, 8.0, 18.0]); TH = np.arange(0, 95, 5.0)
 ik = np.digitize(ke, KE) - 1; it = np.digitize(thl, TH) - 1
 t = lambda a, thr, wd: 0.5 * (1 + erf((a - thr) / (np.sqrt(2) * wd)))
@@ -31,5 +32,6 @@ for a in range(len(KE) - 1):
         e = eps[cm]; rows.append((KE[a], KE[a + 1], TH[b], TH[b + 1], cm.sum(), rm.sum(), np.nanmin(e), np.nanmax(e)))
 np.savetxt('trig_ref_cells.txt', np.array(rows), fmt='%.2f %.2f %.0f %.0f %d %d %.3f %.3f',
            header=f'KElo KEhi thlo thhi N Nref eps_min eps_max (over runs); reference = runs with mesh gain >= {GREF}')
-np.save('eps_events_ref.npy', np.c_[run, ev, eps, nref])
+SUF = sys.argv[3] if len(sys.argv) > 3 else ''
+np.save(f'eps_events_ref{SUF}.npy', np.c_[run, ev, eps, nref])
 print(f'GREF {GREF}: reference events {ref.sum()} in runs {sorted(set(run[ref].astype(int)))}; events with eps {np.isfinite(eps).sum()} of {ok.sum()}')
