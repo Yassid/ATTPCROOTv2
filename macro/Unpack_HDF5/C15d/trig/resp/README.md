@@ -62,3 +62,7 @@ selected events lie below their own threshold. Runs 22, 35, 39 have no raw mesh 
 The flatness test is relative to the g.s. KE reference (section 4c): it tests the trigger model, not the absolute scale.
 Open: the ~45 in-time unfired events above threshold (dead time?), the early runs 13-25 (held out), the 15C-recoil
 contribution to the mesh (needed for the forward bins).
+
+**2026-12-29 later: bin-by-bin map in `../../binmap/README.md`.** At KE 1-4 the trigger efficiency is set by the deuteron
+LAB angle, not the state: ε/ε0 ≈ 1 at θ_lab ≥ 72°, 0.4-0.7 at 55-72°, 0.13 at 45-55°, 0.08 below (beam sample, direct count).
+P1 (θ_lab ~62°) and P2 (~54°) are therefore depleted at every θ_cm relative to the g.s. (~×2 and ~×5).
