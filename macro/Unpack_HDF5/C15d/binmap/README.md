@@ -62,3 +62,25 @@ Consequences (for the user to decide; nothing changed):
 ## Files
 `binmap.py` (KE, beam sample, direct ε per bin), `pileup.py` (pile-up per bin; beam sample by state and KE),
 `escape.py` (stop/escape test, negative), `kethl.py` (KE × θ_lab cells), `pooled.py` (pooled direct ε), `*.txt` outputs.
+
+## 3. Later the same night: model in state-independent cells, and what sets the pulse
+**Cell model (`cellfit.py` → `cellfit.txt`).** The `../trig/resp/jfit.py` likelihood fitted in (KE × θ_lab) cells, all states
+pooled, runs 32-133. Beam-sample check per state: g.s. 96 obs / 105.6 pred, Ex 1-3.5 3 / 3.8, Ex 3.5-7.5 2 / 3.0, Ex 7.5-12
+0 / 1.5 (all compatible). Model ε per adopted bin (runs 37-133):
+| | 10-15 | 15-20 | 20-25 | 25-30 |
+|---|---|---|---|---|
+| g.s. | 0.90 | 0.98 | 1.00 | 0.99 (81 % of events modelled, KE < 4.5) |
+| Ex 1-3.5 | 0.75 | 0.89 | 0.93 | 0.92 |
+| P1 | 0.33 | 0.63 | 0.62 | 0.70 |
+| P2 | 0.06 ⚠ | 0.06 ⚠ | 0.45 | 0.62 |
+⚠ = most events at ε_i < 0.2 (deep tail, unreliable; the direct count gives P2 10-30 pooled 0.21 [0.14, 0.31]).
+P1 agrees with the direct count (0.57). θ_cm ≥ 30 and KE ≥ 4.5 are not modelled (two populations).
+
+**Pulse shape (`risetime.py`, unbiased beam sample listing).** At KE 1-4 the mesh peak falls from ~900-1300 ADC at
+θ_lab 72-84° to ~150-570 at θ_lab < 70°, while the 10-90 % rise time grows only ×1.5-2 (52 → 75-100 samples): consistent with an
+integrating mesh with decay seeing the same charge spread over a longer drift time, but not modelled.
+- The deuteron-only deposit model (`kinpred.py`, `../trig/resp/kinmesh.py`, 300 torr confirmed: ρ = 6.56e-5 g/cm³) does NOT
+  describe the beam sample (corr −0.08 for any decay constant; θ_lab alone +0.60): the observed peak RISES with KE 1 → 2.5 MeV at
+  θ_lab ~80° although the deuteron leaves the volume. Something else contributes (recoil?).
+- No vz dependence of the g.s. 15-25° pulse (corr 0.00, 78k events; `vzdep.py`). Larger vz = SHORTER drift here
+  (mesh peak sample 1861 at vz 350 → 1317 at vz 850). Fast g.s. (25-30°) lose pulse height at vz > 700 (pile-up 0.16-0.18): unexplained.

@@ -1,0 +1,18 @@
+all            93771 102  eps0 0.606 [0.547, 0.672]
+vz 300-500     34045  29  eps0 0.772 [0.632, 0.946]
+vz 500-700     30677  36  eps0 0.563 [0.471, 0.674]
+vz 700-900     29045  37  eps0 0.517 [0.434, 0.618]
+runs 37-60   16241  17  eps0 0.663 [0.508, 0.871]
+runs 61-87   27741  31  eps0 0.648 [0.534, 0.788]
+runs 98-115   17331  21  eps0 0.511 [0.403, 0.651]
+runs 116-133   32193  33  eps0 0.601 [0.499, 0.726]
+KE 1-2        51609  64  eps0 0.529 [0.464, 0.603]
+KE 2-4        42162  38  eps0 0.738 [0.621, 0.879]
+vz KS mesh vs beam sample: p = 0.414 ; medians 582 607
+vz distribution outside 300-900 not in joined.npy (adopted cut) -> check the fraction of ds g.s. per vz 100-mm band:
+[15 14 22 14 24 13]  mesh (scaled): [19.  18.1 16.9 16.5 16.1 15.5]
+
+rate proxy (ic_sca/ch0) tertiles [0.629 0.915]
+low rate   27618  30  eps0 0.667 [0.548, 0.814]  median proxy 0.578
+mid rate   31075  37  eps0 0.550 [0.461, 0.657]  median proxy 0.692
+high rate  35078  35  eps0 0.617 [0.515, 0.741]  median proxy 0.933

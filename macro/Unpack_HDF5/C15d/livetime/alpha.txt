@@ -1,0 +1,10 @@
+live_mesh/live_ds      alpha = +0.90 +- 0.18   chi2/ndf 4.76 -> 3.58   X range 0.684-0.930
+live_all/live_ds       alpha = +1.26 +- 0.25   chi2/ndf 4.76 -> 3.57   X range 0.731-0.949
+live_mesh              alpha = +0.12 +- 0.06   chi2/ndf 4.76 -> 4.51   X range 0.115-0.903
+clock live ch1/ch0     alpha = +0.07 +- 0.06   chi2/ndf 4.76 -> 4.73   X range 0.166-0.988
+live_mesh/clock        alpha = +0.83 +- 0.19   chi2/ndf 4.76 -> 3.77   X range 0.545-0.942
+
+corr(rate proxy, live_mesh/live_ds) = -0.67
+rate alone             alpha = -0.14 +- 0.02   chi2/ndf 4.76 -> 3.32
+both: alpha(live) = +0.23 +- 0.29, beta(rate) = -0.11 +- 0.04, chi2/ndf 3.34
+outliers (live_mesh < 0.5): [(38, 0.285), (96, 0.115), (99, 0.354)]

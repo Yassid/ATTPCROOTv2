@@ -1,0 +1,8 @@
+# g.s.-kinematics pattern tracks (KE 1-4, polar 72-88): word | N | pass IC amp | pass npulse==1 | pass both
+mesh only (1)  | 249585 | 0.472 | 0.650 | 0.344
+mesh+ds (3)    |    228 | 0.509 | 0.649 | 0.342
+ds only (2)    |     50 | 0.460 | 0.660 | 0.360
+ds any (2|3)   |    278 | 0.500 | 0.651 | 0.345
+
+mesh events failing the IC cut: ic percentiles [ 314. 1226. 1349. 1401. 1738.]  npulse counts [  5605 162237  69149  11285   1191    118]
+ds   events failing: ic percentiles [ 528. 1222. 1349. 1406. 1538.]  npulse counts [  6 181  75  15   1]
