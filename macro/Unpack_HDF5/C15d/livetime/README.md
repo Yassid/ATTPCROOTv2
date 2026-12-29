@@ -40,6 +40,12 @@ Excluded so far:
 The pre-trigger IC pulse excess (0.29-0.32 vs 0.115 random) in selected reactions of BOTH trigger types is itself a lead:
 ~20 % of selected reactions may belong to an earlier ion than the one at the trigger (vertex timing / IC assignment). Not studied.
 
+**15C+d (`icpile_dd.py` → `icpile_dd.txt`, 80 runs):** downscaled events with a selected deuteron carry an extra pre-trigger IC
+pulse exactly as often as random downscaled events (g.s. KE 1-4: 0.327, n 101; random 0.329, n 12k; after: 0.58 vs 0.61).
+→ No enrichment from ions visible in the IC trace (~1100 samples before the trigger). Reading (b) survives only for ions
+earlier than the trace window. (In (p,p') the selected/random difference came with the analysis multiplicity cut, which
+random events did not get; the mesh-triggered control shows the same value.)
+
 **Not resolved. It decides whether the scaler normalisation (adopted for the (p,p') package) or the KD normalisation is right.**
 
 ## Files

@@ -1,0 +1,5 @@
+# 15C+d runs 37-133: extra IC pulse (>300 ADC) before [0,1100) / after (1200,2048] the trigger pulse
+random ds                n 11997 | before 0.329 after 0.612
+selected ds, all Ex      n   228 | before 0.325 after 0.623
+selected ds g.s. KE1-4   n   101 | before 0.327 after 0.584
+selected ds Ex>=1        n    85 | before 0.294 after 0.576
