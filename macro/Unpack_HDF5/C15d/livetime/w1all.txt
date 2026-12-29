@@ -1,0 +1,4 @@
+# 19 runs
+random word-1 (no cut)   n  2850 | before 0.350 after 0.711 | IC trig pulse>800 0.748 | with pulse: before 0.157 after 0.615
+random ds (no cut)       n  2848 | before 0.332 after 0.615 | IC trig pulse>800 0.767 | with pulse: before 0.150 after 0.499
+mesh selected g.s.       n  2711 | before 0.272 after 0.495 | IC trig pulse>800 0.812 | with pulse: before 0.129 after 0.379

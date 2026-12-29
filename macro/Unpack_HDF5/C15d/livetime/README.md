@@ -42,9 +42,23 @@ The pre-trigger IC pulse excess (0.29-0.32 vs 0.115 random) in selected reaction
 
 **15C+d (`icpile_dd.py` → `icpile_dd.txt`, 80 runs):** downscaled events with a selected deuteron carry an extra pre-trigger IC
 pulse exactly as often as random downscaled events (g.s. KE 1-4: 0.327, n 101; random 0.329, n 12k; after: 0.58 vs 0.61).
-→ No enrichment from ions visible in the IC trace (~1100 samples before the trigger). Reading (b) survives only for ions
+→ (superseded below: unconditioned) No enrichment from ions visible in the IC trace (~1100 samples before the trigger). Reading (b) survives only for ions
 earlier than the trace window. (In (p,p') the selected/random difference came with the analysis multiplicity cut, which
 random events did not get; the mesh-triggered control shows the same value.)
+
+**Hardware pile-up inhibit? (`icpile_mesh.py`, `icpile_w1all.py`, `inhibit.py`, `w1all.py` → `icpile_cond.txt`, `inhibit.txt`, `w1all.txt`).**
+About 23-25 % of ALL downscaled events (random or selected) have no IC pulse at the trigger position and an ion earlier in the
+trace; comparisons must be conditioned on a real trigger pulse (> 800 ADC at samples 1100-1200). Then:
+| sample | before | after (later ion in the trace) |
+|---|---|---|
+| random downscaled (n 9039) | 0.140 | 0.488 |
+| selected downscaled g.s. KE 1-4 (n 78) | 0.154 | 0.462 ± 0.056 |
+| mesh-recorded selected g.s. KE 1-4 (n ~2200, 19 runs) | 0.129 | **0.379** |
+Mesh-recorded reactions carry fewer later ions than the beam: consistent with a mesh-trigger inhibit when another ion follows,
+but the same-selection downscaled control (only 78 events) is 1.5σ from the mesh value, so an analysis effect is not excluded.
+If it is an inhibit, it is worth ε ≈ 0.82; with the 0.89 live-time ratio that is ~0.73, still short of ε0 = 0.61.
+(The earlier unconditioned comparison, 0.327 vs 0.329, mixed in the no-trigger-pulse events and is superseded.)
+**What would settle it: the a2091 trigger logic (is the mesh trigger vetoed or gated by a second IC pulse? what are scaler ch2, ch5, ch6?).**
 
 **Not resolved. It decides whether the scaler normalisation (adopted for the (p,p') package) or the KD normalisation is right.**
 

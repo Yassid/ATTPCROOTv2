@@ -1,0 +1,4 @@
+# 19 runs, mesh n 2711, random ds n 2848
+before  mesh 0.272  random 0.332  surviving s 0.75  eps_pu 0.918 +- 0.018
+after   mesh 0.495  random 0.615  surviving s 0.61  eps_pu 0.763 +- 0.025
+either  mesh 0.537  random 0.643  surviving s 0.64  eps_pu 0.771 +- 0.025

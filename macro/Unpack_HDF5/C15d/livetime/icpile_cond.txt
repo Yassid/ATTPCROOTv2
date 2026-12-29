@@ -1,0 +1,6 @@
+# conditioned on a real IC pulse at the trigger position (samples 1100-1200, > 800 ADC); runs 37-133
+random downscaled                n  9039 (of 11997) | before 0.140 after 0.488
+selected downscaled g.s. KE1-4   n    78 (of 101) | before 0.154 after 0.462
+mesh-recorded selected g.s. KE1-4 n  2201 (of 2711) | before 0.129 after 0.379
+if a trigger inhibit: surviving fraction of events with a later ion 0.64, eps_pu = 0.826
+without a pulse at the trigger position: random ds 0.247, selected ds 0.228, mesh selected 0.188 (these have an earlier ion: before ~0.9)
